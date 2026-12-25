@@ -29,7 +29,7 @@ Pushes to `main` build the site and deploy it to [https://waslosttech-hermes.git
 ## Page structure
 
 - Header with the WASLOST wordmark, section links, and Connect
-- Scroll-scrubbed Alpine sanctuary fly-through hero
+- Scroll-scrubbed Alpine sanctuary fly-through hero with a four-beat native scroll sequence
 - Properties and sanctuary structure, including the Alpine Meadow Cluster and North Atlantic Ocean Cliff switcher, SPV per property, and USD-First Escrow
 - Share economics calculator with a 1 to 500 unit slider at $100 per unit
 - How WASLOST works
@@ -47,7 +47,7 @@ Connect offers Passkey / Email Escrow and Web3 Wallet as preview options. Choosi
 
 ## Hero frame sequence
 
-The hero scrubs a WebP frame sequence in `public/hero-frames/`. The raw source video is not shipped in `public/`.
+The hero scrubs a WebP frame sequence in `public/hero-frames/` across a long native-scroll runway. Playback uses fractional dual-frame blending, stride-based preloading, and a static `100svh` fallback when `prefers-reduced-motion: reduce` is set. The raw source video is not shipped in `public/`.
 
 To rebuild the sequence from a new drone or property `.mp4`:
 
