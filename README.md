@@ -1,6 +1,6 @@
 # WASLOST
 
-Live site: [https://waslosttech-hermes.github.io/WasLostTech/](https://waslosttech-hermes.github.io/WasLostTech/)
+Live site: [https://waslost.tech/](https://waslost.tech/)
 
 Production landing page for WASLOST, the destination layer for real-world assets. The site rebuilds the original Google Sites hero into a full multi-section page while keeping the source copy, property figures, wordmark, photography, calculator math, and White Paper text.
 
@@ -24,7 +24,7 @@ npm run preview
 
 ## GitHub Pages
 
-Pushes to `main` build the site and deploy it to [https://waslosttech-hermes.github.io/WasLostTech/](https://waslosttech-hermes.github.io/WasLostTech/). GitHub Actions sets Vite `base` to `/WasLostTech/` so asset URLs resolve under that project path. Local `npm run dev` keeps `base` at `/`.
+Pushes to `main` build the site and deploy it to [https://waslost.tech/](https://waslost.tech/). Vite `base` is `/` so asset URLs resolve at the custom-domain root. Local `npm run dev` also uses `base` `/`.
 
 ## Page structure
 
