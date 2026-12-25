@@ -20,7 +20,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --header-h: 4.5rem;
   --page-pad: clamp(1.25rem, 4vw, 3.5rem);
-  --section-space: clamp(5rem, 10vw, 8.5rem);
+  --section-space: clamp(4.5rem, 8vw, 6.5rem);
   color-scheme: dark;
 }
 
@@ -159,7 +159,7 @@ p {
 }
 
 .section-kicker {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--accent);
   font-weight: 500;
   margin-bottom: 0.85rem;
@@ -290,7 +290,7 @@ p {
   padding-left: 0.85rem;
   border-left: 1px solid var(--line-strong);
   color: var(--fg-muted);
-  font-size: 0.8rem;
+  font-size: 1rem;
 }
 
 .nav {
@@ -306,7 +306,7 @@ p {
   color: var(--fg-muted);
   text-decoration: none;
   cursor: pointer;
-  font-size: 0.98rem;
+  font-size: 1rem;
   transition: color 180ms var(--ease-out);
 }
 
@@ -501,7 +501,7 @@ section[id] {
   gap: 0.75rem;
   margin-top: 0.35rem;
   color: var(--fg-muted);
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .showcase-meta .mono {
@@ -517,7 +517,7 @@ section[id] {
 
 .stat-label {
   color: var(--fg-muted);
-  font-size: 0.88rem;
+  font-size: 1rem;
 }
 
 .stat-value {
@@ -675,7 +675,7 @@ section[id] {
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: var(--fg-muted);
+  color: var(--fg-subtle);
   opacity: 1;
 }
 
@@ -691,7 +691,7 @@ section[id] {
 
 .field-error {
   color: var(--danger);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .range-row {
@@ -810,7 +810,7 @@ input[type="range"] {
 
 .draft-list dt {
   color: var(--fg-muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .draft-list dd {
@@ -856,6 +856,7 @@ input[type="range"] {
 
 .legal-list {
   padding-left: 1.1rem;
+  list-style: disc;
 }
 
 .site-footer {
@@ -1043,6 +1044,12 @@ input[type="range"] {
   }
 }
 
+@media (min-width: 1024px) {
+  :root {
+    --section-space: 7.5rem;
+  }
+}
+
 @media (max-width: 979px) {
   .hero-inner,
   .property-feature,
@@ -1091,8 +1098,18 @@ input[type="range"] {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .hero h1 {
+    font-size: clamp(2.45rem, 11vw, 3.15rem);
+  }
+
   .hero-actions .btn {
     width: 100%;
+  }
+
+  .econ-list div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
   }
 
   .showcase-meta {

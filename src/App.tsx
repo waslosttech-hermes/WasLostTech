@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Calculator } from './components/Calculator'
 import { ConnectModal } from './components/ConnectModal'
 import { Footer } from './components/Footer'
@@ -15,6 +15,8 @@ export default function App() {
   const [propertyId, setPropertyId] = useState<PropertyId>('alpine')
   const [connectOpen, setConnectOpen] = useState(false)
   const [paperOpen, setPaperOpen] = useState(false)
+  const closeConnect = useCallback(() => setConnectOpen(false), [])
+  const closePaper = useCallback(() => setPaperOpen(false), [])
 
   return (
     <div className="page">
@@ -28,11 +30,11 @@ export default function App() {
         <WhitePaper onOpenReader={() => setPaperOpen(true)} />
       </main>
       <Footer onOpenPaper={() => setPaperOpen(true)} />
-      <ConnectModal open={connectOpen} onClose={() => setConnectOpen(false)} />
+      <ConnectModal open={connectOpen} onClose={closeConnect} />
       <Modal
         open={paperOpen}
         title="White Paper v1.0"
-        onClose={() => setPaperOpen(false)}
+        onClose={closePaper}
         wide
       >
         <WhitePaperReader />

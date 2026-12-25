@@ -11,26 +11,43 @@ type ModalProps = {
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
 
+function restoreScroll(scrollY: number) {
+  window.scrollTo({ top: scrollY, left: 0, behavior: 'instant' })
+}
+
 export function Modal({ open, title, onClose, children, wide = false }: ModalProps) {
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
   const lastFocus = useRef<HTMLElement | null>(null)
+  const onCloseRef = useRef(onClose)
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!open) return
 
     lastFocus.current = document.activeElement as HTMLElement | null
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const scrollY = window.scrollY
+    const scrollbarGap = window.innerWidth - document.documentElement.clientWidth
+    const previousHtmlOverflow = document.documentElement.style.overflow
+    const previousBodyPadding = document.body.style.paddingRight
+
+    document.documentElement.style.overflow = 'hidden'
+    if (scrollbarGap > 0) {
+      document.body.style.paddingRight = `${scrollbarGap}px`
+    }
+    restoreScroll(scrollY)
 
     const panel = panelRef.current
     const focusables = panel?.querySelectorAll<HTMLElement>(FOCUSABLE)
-    focusables?.[0]?.focus()
+    focusables?.[0]?.focus({ preventScroll: true })
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         event.preventDefault()
-        onClose()
+        onCloseRef.current()
         return
       }
 
@@ -43,20 +60,23 @@ export function Modal({ open, title, onClose, children, wide = false }: ModalPro
       const last = items[items.length - 1]
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault()
-        last.focus()
+        last.focus({ preventScroll: true })
       } else if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault()
-        first.focus()
+        first.focus({ preventScroll: true })
       }
     }
 
     document.addEventListener('keydown', onKeyDown)
     return () => {
-      document.body.style.overflow = previousOverflow
+      document.documentElement.style.overflow = previousHtmlOverflow
+      document.body.style.paddingRight = previousBodyPadding
       document.removeEventListener('keydown', onKeyDown)
-      lastFocus.current?.focus()
+      restoreScroll(scrollY)
+      lastFocus.current?.focus({ preventScroll: true })
+      restoreScroll(scrollY)
     }
-  }, [open, onClose])
+  }, [open])
 
   return (
     <div className="modal-root" data-open={open} aria-hidden={!open} inert={!open}>

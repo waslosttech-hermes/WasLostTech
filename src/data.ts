@@ -77,7 +77,7 @@ export const howItWorks = [
     body: 'Off-grid retreats and land builds are papered into dedicated Special Purpose Vehicles (SPVs).',
   },
   {
-    title: 'Fractional issuance',
+    title: 'Fractional tokenization',
     body: 'Shares are issued at accessible unit pricing ($100/unit) for seekers and investors.',
   },
   {

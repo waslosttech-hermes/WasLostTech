@@ -67,7 +67,7 @@ export function Calculator({ propertyId, onPropertyChange }: CalculatorProps) {
             <div className="range-row">
               <label htmlFor="unit-range">Units</label>
               <span className="mono">
-                {units} units, {formatUsd(figures.investment)}
+                {units} {units === 1 ? 'unit' : 'units'}, {formatUsd(figures.investment)}
               </span>
             </div>
             <input

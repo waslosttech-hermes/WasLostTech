@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { ownerCategories } from '../data'
+import { formatUsd, ownerCategories } from '../data'
 
 type Draft = {
   name: string
@@ -15,6 +15,13 @@ const emptyDraft: Draft = {
   category: ownerCategories[0],
   capital: '',
   email: '',
+}
+
+function formatCapital(value: string) {
+  if (!value) return 'Not specified'
+  const numeric = Number(value.replace(/[$,]/g, ''))
+  if (Number.isFinite(numeric)) return formatUsd(numeric)
+  return value
 }
 
 function validate(draft: Draft): Errors {
@@ -89,7 +96,7 @@ export function Owners() {
               </div>
               <div>
                 <dt>Target capital</dt>
-                <dd>{submitted.capital || 'Not specified'}</dd>
+                <dd>{formatCapital(submitted.capital)}</dd>
               </div>
               <div>
                 <dt>Owner email</dt>

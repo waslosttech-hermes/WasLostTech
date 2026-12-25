@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Modal } from './Modal'
 
 type ConnectModalProps = {
@@ -16,10 +16,10 @@ const methods: Array<{ id: Method; label: string; detail: string }> = [
 export function ConnectModal({ open, onClose }: ConnectModalProps) {
   const [selected, setSelected] = useState<Method | null>(null)
 
-  function handleClose() {
+  const handleClose = useCallback(() => {
     setSelected(null)
     onClose()
-  }
+  }, [onClose])
 
   return (
     <Modal open={open} title="Connect" onClose={handleClose}>
