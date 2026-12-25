@@ -20,6 +20,10 @@ npm run preview
 
 `npm run build` typechecks with `tsc -b` and writes a static production bundle to `dist/`.
 
+## GitHub Pages
+
+Pushes to `main` build the site and deploy it to [https://waslosttech-hermes.github.io/WasLostTech/](https://waslosttech-hermes.github.io/WasLostTech/). GitHub Actions sets Vite `base` to `/WasLostTech/` so asset URLs resolve under that project path. Local `npm run dev` keeps `base` at `/`.
+
 ## Page structure
 
 - Header with the WASLOST wordmark, section links, and Connect
