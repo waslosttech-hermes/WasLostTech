@@ -58,7 +58,7 @@ export function Header({ onConnect }: HeaderProps) {
       <header className="site-header" data-solid={solid || menuOpen}>
         <div className="header-inner">
           <a className="brand" href="#top" aria-label="WASLOST home">
-            <Wordmark />
+            <Wordmark className="brand-mark" />
             <span className="brand-meta">Real-world assets</span>
           </a>
 
