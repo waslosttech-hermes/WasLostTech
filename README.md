@@ -1,5 +1,7 @@
 # WASLOST
 
+Live site: [https://waslosttech-hermes.github.io/WasLostTech/](https://waslosttech-hermes.github.io/WasLostTech/)
+
 Production landing page for WASLOST, the destination layer for real-world assets. The site rebuilds the original Google Sites hero into a full multi-section page while keeping the source copy, property figures, wordmark, photography, calculator math, and White Paper text.
 
 ## Stack
