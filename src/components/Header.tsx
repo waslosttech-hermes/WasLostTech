@@ -14,6 +14,28 @@ type HeaderProps = {
 
 export function Header({ onConnect }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [solid, setSolid] = useState(false)
+
+  useEffect(() => {
+    const update = () => {
+      const properties = document.getElementById('properties')
+      if (!properties) {
+        setSolid(window.scrollY > 8)
+        return
+      }
+      const header = document.querySelector('.site-header')
+      const headerHeight = header?.getBoundingClientRect().height ?? 72
+      setSolid(properties.getBoundingClientRect().top <= headerHeight + 1)
+    }
+
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -33,7 +55,7 @@ export function Header({ onConnect }: HeaderProps) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header">
+      <header className="site-header" data-solid={solid || menuOpen}>
         <div className="header-inner">
           <a className="brand" href="#top" aria-label="WASLOST home">
             <Wordmark />

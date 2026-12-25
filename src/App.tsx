@@ -22,8 +22,8 @@ export default function App() {
     <div className="page">
       <Header onConnect={() => setConnectOpen(true)} />
       <main id="main">
-        <Hero activeId={propertyId} onSelect={setPropertyId} />
-        <Properties />
+        <Hero />
+        <Properties activeId={propertyId} onSelect={setPropertyId} />
         <Calculator propertyId={propertyId} onPropertyChange={setPropertyId} />
         <HowItWorks />
         <Owners />

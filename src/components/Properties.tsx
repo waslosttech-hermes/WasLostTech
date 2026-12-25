@@ -1,6 +1,21 @@
-import { propertyList } from '../data'
+import { propertyList, type PropertyId } from '../data'
 
-export function Properties() {
+type PropertiesProps = {
+  activeId: PropertyId
+  onSelect: (id: PropertyId) => void
+}
+
+export function Properties({ activeId, onSelect }: PropertiesProps) {
+  function selectProperty(id: PropertyId) {
+    onSelect(id)
+    document.getElementById(`property-${id}`)?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+      block: 'start',
+    })
+  }
+
   return (
     <section className="section" id="properties" aria-labelledby="properties-title">
       <div className="wrap">
@@ -13,12 +28,28 @@ export function Properties() {
             Each sanctuary is financed as its own vehicle. Seekers can take a $100 unit, receive
             quarterly rental distributions, and keep priority access for personal stays.
           </p>
+          <div className="switcher" role="group" aria-label="Switch featured sanctuary">
+            {propertyList.map((property) => (
+              <button
+                key={property.id}
+                type="button"
+                className="property-switch"
+                aria-pressed={activeId === property.id}
+                onClick={() => selectProperty(property.id)}
+              >
+                {property.name}
+              </button>
+            ))}
+          </div>
         </div>
 
         {propertyList.map((property, index) => (
           <article
             key={property.id}
-            className={`property-feature${index === 1 ? ' reverse' : ''}`}
+            id={`property-${property.id}`}
+            className={`property-feature${index === 1 ? ' reverse' : ''}${
+              activeId === property.id ? ' is-active' : ''
+            }`}
             style={{ marginTop: index === 0 ? 0 : '4.5rem' }}
           >
             <div className="property-photo">

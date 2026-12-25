@@ -23,8 +23,8 @@ npm run preview
 ## Page structure
 
 - Header with the WASLOST wordmark, section links, and Connect
-- Hero with the property photography switcher for Alpine Meadow Cluster and North Atlantic Ocean Cliff
-- Properties and sanctuary structure, including SPV per property and USD-First Escrow
+- Scroll-scrubbed Alpine sanctuary fly-through hero
+- Properties and sanctuary structure, including the Alpine Meadow Cluster and North Atlantic Ocean Cliff switcher, SPV per property, and USD-First Escrow
 - Share economics calculator with a 1 to 500 unit slider at $100 per unit
 - How WASLOST works
 - For property owners, with a local inquiry draft
@@ -38,6 +38,24 @@ Calculator quarterly and annual amounts are illustrative projections. They apply
 The owner inquiry form validates locally and then shows a draft summary. Backend submission is not wired, and the page says so.
 
 Connect offers Passkey / Email Escrow and Web3 Wallet as preview options. Choosing one does not start a live session.
+
+## Hero frame sequence
+
+The hero scrubs a WebP frame sequence in `public/hero-frames/`. The raw source video is not shipped in `public/`.
+
+To rebuild the sequence from a new drone or property `.mp4`:
+
+```bash
+./scripts/extract-hero-frames.sh path/to/flythrough.mp4
+```
+
+The script writes `frame-0001.webp` through `frame-0120.webp`, scaled to 1280px wide at WebP quality 80. Optional overrides:
+
+```bash
+FRAME_COUNT=120 WIDTH=1280 QUALITY=80 ./scripts/extract-hero-frames.sh path/to/flythrough.mp4
+```
+
+If you change the frame count, update `HERO_FRAME_COUNT` in `src/heroFrames.ts` to match.
 
 ## Source material
 
