@@ -29,7 +29,7 @@ Pushes to `main` build the site and deploy it to [https://waslost.tech/](https:/
 ## Page structure
 
 - Header with the WASLOST wordmark, section links, and Connect
-- Scroll-scrubbed Costa Rica Pacific cliffside sanctuary fly-through hero with a four-beat native scroll sequence
+- Scroll-scrubbed Alpine sanctuary fly-through hero with a four-beat native scroll sequence
 - Properties and sanctuary structure, including the Alpine Meadow Cluster and North Atlantic Ocean Cliff switcher, SPV per property, and USD-First Escrow
 - Share economics calculator with a 1 to 500 unit slider at $100 per unit
 - How WASLOST works
@@ -47,7 +47,7 @@ Connect offers Passkey / Email Escrow and Web3 Wallet as preview options. Choosi
 
 ## Hero frame sequence
 
-The hero scrubs a WebP frame sequence in `public/hero-frames/` across a long native-scroll runway. Playback pins decoded frames as `ImageBitmap`s, blits one crisp 1280×720 frame at a time onto a native-resolution canvas, and damps scroll progress on `requestAnimationFrame` without hijacking native scroll. `prefers-reduced-motion: reduce` keeps a static `100svh` fallback. The raw source video is not shipped in `public/`.
+The hero scrubs a WebP frame sequence in `public/hero-frames/` across a long native-scroll runway. Playback pins decoded frames as `ImageBitmap`s, blits one crisp 1280×738 frame at a time onto a native-resolution canvas, and damps scroll progress on `requestAnimationFrame` without hijacking native scroll. `prefers-reduced-motion: reduce` keeps a static `100svh` fallback. The raw source video is not shipped in `public/`.
 
 To rebuild the sequence from a new drone or property `.mp4`:
 
@@ -59,10 +59,7 @@ The script writes `frame-0001.webp` through `frame-0120.webp`, scaled to 1280px 
 
 ```bash
 FRAME_COUNT=120 WIDTH=1280 QUALITY=80 ./scripts/extract-hero-frames.sh path/to/flythrough.mp4
-TARGET_SIZE=30000 ./scripts/extract-hero-frames.sh path/to/flythrough.mp4
 ```
-
-`TARGET_SIZE` uses `cwebp` to keep each frame near that byte budget so the full sequence stays mobile-fast.
 
 If you change the frame count, update `HERO_FRAME_COUNT` in `src/heroFrames.ts` to match.
 
