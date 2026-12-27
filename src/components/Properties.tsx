@@ -53,7 +53,14 @@ export function Properties({ activeId, onSelect }: PropertiesProps) {
             style={{ marginTop: index === 0 ? 0 : '4.5rem' }}
           >
             <div className="property-photo">
-              <img src={property.image} alt={property.imageAlt} />
+              <img
+                src={property.image}
+                alt={property.imageAlt}
+                width={2400}
+                height={1920}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div className="property-copy">
               <p className="section-kicker">{property.location}</p>

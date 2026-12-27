@@ -3,12 +3,19 @@ import { properties } from '../data'
 import { HERO_FRAME_COUNT, heroFrameSrc } from '../heroFrames'
 
 const alpine = properties.alpine
-const PRELOAD_STRIDE = 4
-const PRELOAD_WORKERS = 6
+const PRELOAD_WORKERS = 8
 const HEIGHT_LOCK_PX = 80
+const DAMP_TAU = 0.072
+const SETTLE_EPSILON = 0.00035
 
 function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value))
+}
+
+function smoothstep(edge0: number, edge1: number, value: number) {
+  if (edge0 === edge1) return value >= edge1 ? 1 : 0
+  const t = clamp((value - edge0) / (edge1 - edge0))
+  return t * t * (3 - 2 * t)
 }
 
 function fadeWindow(
@@ -19,18 +26,20 @@ function fadeWindow(
   fadeOutEnd: number,
 ) {
   if (progress <= fadeInStart || progress >= fadeOutEnd) return 0
-  if (progress < fadeInEnd) return (progress - fadeInStart) / (fadeInEnd - fadeInStart)
+  if (progress < fadeInEnd) return smoothstep(fadeInStart, fadeInEnd, progress)
   if (progress <= fadeOutStart) return 1
-  return 1 - (progress - fadeOutStart) / (fadeOutEnd - fadeOutStart)
+  return 1 - smoothstep(fadeOutStart, fadeOutEnd, progress)
 }
 
 function drawCover(
   ctx: CanvasRenderingContext2D,
-  image: HTMLImageElement,
+  image: CanvasImageSource,
+  imageWidth: number,
+  imageHeight: number,
   width: number,
   height: number,
 ) {
-  const imageRatio = image.naturalWidth / image.naturalHeight
+  const imageRatio = imageWidth / imageHeight
   const canvasRatio = width / height
   let drawWidth = width
   let drawHeight = height
@@ -46,6 +55,28 @@ function drawCover(
   }
 
   ctx.drawImage(image, offsetX, offsetY, drawWidth, drawHeight)
+}
+
+function setBeat(
+  node: HTMLElement | null,
+  opacity: number,
+  transform: string,
+  interactive = false,
+) {
+  if (!node) return
+  const nextOpacity = opacity.toFixed(3)
+  if (node.dataset.o !== nextOpacity) {
+    node.style.opacity = nextOpacity
+    node.dataset.o = nextOpacity
+  }
+  if (node.dataset.t !== transform) {
+    node.style.transform = transform
+    node.dataset.t = transform
+  }
+  const events = interactive && opacity > 0.2 ? 'auto' : 'none'
+  if (node.style.pointerEvents !== events) {
+    node.style.pointerEvents = events
+  }
 }
 
 export function Hero() {
@@ -74,29 +105,88 @@ export function Hero() {
       { length: HERO_FRAME_COUNT },
       () => null,
     )
+    const bitmaps: Array<ImageBitmap | null> = Array.from(
+      { length: HERO_FRAME_COUNT },
+      () => null,
+    )
+    const bitmapPending = new Set<number>()
     const ctx = canvas.getContext('2d', { alpha: false })
     if (!ctx) return
+    const coarsePointer = window.matchMedia('(pointer: coarse)')
 
     let raf = 0
+    let looping = false
     let running = true
     let current = 0
     let target = 0
     let lastDrawn = -1
+    let lastTs = 0
     let cssWidth = 0
     let cssHeight = 0
     let lockedWidth = 0
     let lockedHeight = 0
+    let runwayTop = 0
+    let scrollable = 1
+    let lastChapter = ''
+    let lastPrompt = ''
+    let lastScrim = ''
+    let lastArrivalScrim = ''
+    let lastRailOpacity = ''
+    let lastRailScale = ''
 
     const nearestFrame = (index: number) => {
       const clamped = Math.min(HERO_FRAME_COUNT - 1, Math.max(0, index))
-      if (frames[clamped]) return frames[clamped]
+      if (frames[clamped] || bitmaps[clamped]) {
+        return { image: frames[clamped], bitmap: bitmaps[clamped], index: clamped }
+      }
       for (let offset = 1; offset < HERO_FRAME_COUNT; offset += 1) {
-        const before = frames[clamped - offset]
-        const after = frames[clamped + offset]
-        if (before) return before
-        if (after) return after
+        const before = clamped - offset
+        if (frames[before] || bitmaps[before]) {
+          return { image: frames[before], bitmap: bitmaps[before], index: before }
+        }
+        const after = clamped + offset
+        if (frames[after] || bitmaps[after]) {
+          return { image: frames[after], bitmap: bitmaps[after], index: after }
+        }
       }
       return null
+    }
+
+    const releaseBitmap = (index: number) => {
+      const bitmap = bitmaps[index]
+      if (!bitmap) return
+      bitmap.close()
+      bitmaps[index] = null
+    }
+
+    const ensureBitmap = async (index: number) => {
+      if (index < 0 || index >= HERO_FRAME_COUNT) return
+      if (bitmaps[index] || bitmapPending.has(index) || !frames[index] || !running) return
+      bitmapPending.add(index)
+      try {
+        const bitmap = await createImageBitmap(frames[index]!)
+        if (!running) {
+          bitmap.close()
+          return
+        }
+        bitmaps[index] = bitmap
+        const needed = Math.round(current * (HERO_FRAME_COUNT - 1))
+        if (needed === index) {
+          lastDrawn = -1
+          draw()
+        }
+      } catch {
+        // Keep drawing the decoded HTMLImageElement if bitmap creation fails.
+      } finally {
+        bitmapPending.delete(index)
+      }
+    }
+
+    const cacheScrollMetrics = () => {
+      const box = runway.getBoundingClientRect()
+      runwayTop = box.top + window.scrollY
+      const stageHeight = lockedHeight || stage.clientHeight
+      scrollable = Math.max(1, runway.offsetHeight - stageHeight)
     }
 
     const measureStage = (force = false) => {
@@ -105,60 +195,53 @@ export function Hero() {
       const widthChanged = nextWidth !== lockedWidth
       const heightJump = Math.abs(nextHeight - lockedHeight) > HEIGHT_LOCK_PX
       if (!force && lockedWidth > 0 && !widthChanged && !heightJump) {
+        cacheScrollMetrics()
         return false
       }
       lockedWidth = nextWidth
       lockedHeight = nextHeight
+      cacheScrollMetrics()
       return true
     }
 
     const resizeCanvas = () => {
-      measureStage()
       const nextWidth = lockedWidth || stage.clientWidth
       const nextHeight = lockedHeight || stage.clientHeight
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dprCap = coarsePointer.matches ? 1.75 : 2
+      const dpr = Math.min(window.devicePixelRatio || 1, dprCap)
+      const pixelWidth = Math.max(1, Math.round(nextWidth * dpr))
+      const pixelHeight = Math.max(1, Math.round(nextHeight * dpr))
       if (
         nextWidth === cssWidth &&
         nextHeight === cssHeight &&
-        canvas.width === Math.round(nextWidth * dpr)
+        canvas.width === pixelWidth &&
+        canvas.height === pixelHeight
       ) {
-        return
+        return false
       }
       cssWidth = nextWidth
       cssHeight = nextHeight
-      canvas.width = Math.max(1, Math.round(nextWidth * dpr))
-      canvas.height = Math.max(1, Math.round(nextHeight * dpr))
+      canvas.width = pixelWidth
+      canvas.height = pixelHeight
       canvas.style.width = `${nextWidth}px`
       canvas.style.height = `${nextHeight}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.imageSmoothingEnabled = true
-      ctx.imageSmoothingQuality = 'high'
+      ctx.imageSmoothingQuality = 'medium'
       lastDrawn = -1
+      return true
     }
 
     const readProgress = () => {
       if (reduceMotion.matches) return 0
-      const stageHeight = lockedHeight || stage.clientHeight
-      const scrollable = runway.offsetHeight - stageHeight
-      if (scrollable <= 0) return 0
-      return clamp(-runway.getBoundingClientRect().top / scrollable)
-    }
-
-    const setBeat = (
-      node: HTMLElement | null,
-      opacity: number,
-      transform: string,
-      interactive = false,
-    ) => {
-      if (!node) return
-      node.style.opacity = String(opacity)
-      node.style.transform = transform
-      node.style.pointerEvents = interactive && opacity > 0.2 ? 'auto' : 'none'
+      return clamp((window.scrollY - runwayTop) / scrollable)
     }
 
     const paintBeats = (progress: number) => {
       const reduced = reduceMotion.matches
-      stage.dataset.reduced = reduced ? 'true' : 'false'
+      if (stage.dataset.reduced !== (reduced ? 'true' : 'false')) {
+        stage.dataset.reduced = reduced ? 'true' : 'false'
+      }
 
       const opening = reduced ? 1 : 1 - fadeWindow(progress, 0.16, 0.22, 1, 1.01)
       const approach = reduced ? 1 : fadeWindow(progress, 0.26, 0.3, 0.44, 0.48)
@@ -170,106 +253,151 @@ export function Hero() {
       const figuresLift = reduced ? 0 : (1 - figures) * 16
       const arrivalLift = reduced ? 0 : (1 - arrival) * 18
 
-      setBeat(copyRef.current, opening, `translateY(${openingLift}px)`, true)
-      setBeat(approachRef.current, approach, `translateY(${approachLift}px)`)
-      setBeat(figuresRef.current, figures, `translateY(${figuresLift}px)`)
+      setBeat(copyRef.current, opening, `translate3d(0, ${openingLift.toFixed(2)}px, 0)`, true)
+      setBeat(approachRef.current, approach, `translate3d(0, ${approachLift.toFixed(2)}px, 0)`)
+      setBeat(figuresRef.current, figures, `translate3d(0, ${figuresLift.toFixed(2)}px, 0)`)
       setBeat(
         arrivalRef.current,
         arrival,
         reduced
           ? 'none'
-          : `translate(-50%, calc(-50% + ${arrivalLift}px))`,
+          : `translate3d(-50%, calc(-50% + ${arrivalLift.toFixed(2)}px), 0)`,
         true,
       )
 
       if (promptRef.current) {
-        promptRef.current.style.opacity = String(prompt)
+        const nextPrompt = prompt.toFixed(3)
+        if (lastPrompt !== nextPrompt) {
+          promptRef.current.style.opacity = nextPrompt
+          lastPrompt = nextPrompt
+        }
       }
 
       if (scrimRef.current) {
         const reveal = reduced ? 0 : fadeWindow(progress, 0.22, 0.3, 0.5, 0.56)
         const textNeed = Math.max(opening, approach * 0.88, figures * 0.92, arrival)
         const scrim = reduced ? 1 : clamp(0.46 + textNeed * 0.5 - reveal * 0.2)
-        scrimRef.current.style.opacity = String(scrim)
+        const nextScrim = scrim.toFixed(3)
+        if (lastScrim !== nextScrim) {
+          scrimRef.current.style.opacity = nextScrim
+          lastScrim = nextScrim
+        }
       }
       if (arrivalScrimRef.current) {
-        arrivalScrimRef.current.style.opacity = String(reduced ? 0.35 : arrival)
-      }
-
-      const scale = reduced ? 1 : 1 + current * 0.04
-      canvas.style.transform = `scale(${scale})`
-      if (fallbackRef.current) {
-        fallbackRef.current.style.transform = `scale(${scale})`
+        const nextArrivalScrim = (reduced ? 0.35 : arrival).toFixed(3)
+        if (lastArrivalScrim !== nextArrivalScrim) {
+          arrivalScrimRef.current.style.opacity = nextArrivalScrim
+          lastArrivalScrim = nextArrivalScrim
+        }
       }
 
       if (progressRef.current && progressFillRef.current) {
-        const runwayBox = runway.getBoundingClientRect()
-        const exit = clamp((runwayBox.bottom - lockedHeight * 0.2) / (lockedHeight * 0.45))
         const curtain = clamp((progress - 0.94) / 0.06)
-        const railOpacity = reduced ? 0 : exit * (1 - curtain)
-        progressRef.current.style.opacity = String(railOpacity)
-        progressFillRef.current.style.transform = `scaleY(${progress})`
-        progressRef.current.dataset.chapter =
+        const railOpacity = reduced ? 0 : 1 - curtain
+        const nextRailOpacity = railOpacity.toFixed(3)
+        const nextRailScale = `scaleY(${progress.toFixed(4)})`
+        if (lastRailOpacity !== nextRailOpacity) {
+          progressRef.current.style.opacity = nextRailOpacity
+          lastRailOpacity = nextRailOpacity
+        }
+        if (lastRailScale !== nextRailScale) {
+          progressFillRef.current.style.transform = nextRailScale
+          lastRailScale = nextRailScale
+        }
+        const chapter =
           progress < 0.24 ? 'overlook' : progress < 0.51 ? 'approach' : progress < 0.76 ? 'inside' : 'arrival'
+        if (chapter !== lastChapter) {
+          progressRef.current.dataset.chapter = chapter
+          lastChapter = chapter
+        }
       }
     }
 
     const draw = () => {
-      resizeCanvas()
-      const framePos = current * (HERO_FRAME_COUNT - 1)
-      if (Math.abs(framePos - lastDrawn) < 0.001 && stage.dataset.ready === 'true') {
-        paintBeats(reduceMotion.matches ? 0 : current)
-        return
-      }
-
-      const indexA = Math.floor(framePos)
-      const indexB = Math.min(HERO_FRAME_COUNT - 1, indexA + 1)
-      const blend = framePos - indexA
-      const imageA = nearestFrame(indexA)
-      const imageB = blend > 0.001 ? nearestFrame(indexB) : imageA
-
-      if (imageA) {
-        ctx.globalAlpha = 1
-        ctx.fillStyle = 'oklch(0.155 0.014 152)'
-        ctx.fillRect(0, 0, cssWidth, cssHeight)
-        drawCover(ctx, imageA, cssWidth, cssHeight)
-        if (imageB && imageB !== imageA && blend > 0.001) {
-          ctx.globalAlpha = blend
-          drawCover(ctx, imageB, cssWidth, cssHeight)
-          ctx.globalAlpha = 1
+      if (cssWidth === 0 || cssHeight === 0) resizeCanvas()
+      const frameIndex = Math.round(current * (HERO_FRAME_COUNT - 1))
+      const nearest = nearestFrame(frameIndex)
+      if (nearest) {
+        const exact = nearest.index === frameIndex
+        const source = nearest.bitmap ?? nearest.image
+        if (source && (exact ? frameIndex !== lastDrawn : nearest.index !== lastDrawn)) {
+          const sourceWidth = nearest.bitmap ? nearest.bitmap.width : nearest.image!.naturalWidth
+          const sourceHeight = nearest.bitmap ? nearest.bitmap.height : nearest.image!.naturalHeight
+          ctx.fillStyle = 'oklch(0.155 0.014 152)'
+          ctx.fillRect(0, 0, cssWidth, cssHeight)
+          drawCover(ctx, source, sourceWidth, sourceHeight, cssWidth, cssHeight)
+          lastDrawn = exact ? frameIndex : nearest.index
+          if (stage.dataset.ready !== 'true') stage.dataset.ready = 'true'
         }
-        lastDrawn = framePos
-        stage.dataset.ready = 'true'
       }
       paintBeats(reduceMotion.matches ? 0 : current)
     }
 
-    const tick = () => {
-      if (!running) return
+    const stopLoop = () => {
+      looping = false
+      lastTs = 0
+      if (raf) {
+        window.cancelAnimationFrame(raf)
+        raf = 0
+      }
+    }
+
+    const tick = (ts: number) => {
+      if (!running || !looping) return
+      const dt = lastTs ? Math.min(0.064, (ts - lastTs) / 1000) : 1 / 60
+      lastTs = ts
       target = readProgress()
-      const ease = reduceMotion.matches ? 1 : 0.14
-      current += (target - current) * ease
-      if (Math.abs(target - current) < 0.00045) current = target
+
+      if (reduceMotion.matches) {
+        current = 0
+      } else {
+        const alpha = 1 - Math.exp(-dt / DAMP_TAU)
+        current += (target - current) * alpha
+        if (Math.abs(target - current) < SETTLE_EPSILON) current = target
+      }
+
       draw()
+
+      if (current === target) {
+        stopLoop()
+        return
+      }
       raf = window.requestAnimationFrame(tick)
     }
 
-    const loadFrame = (index: number) =>
-      new Promise<void>((resolve) => {
-        if (frames[index]) {
-          resolve()
-          return
-        }
-        const image = new Image()
-        image.decoding = 'async'
-        image.onload = () => {
-          frames[index] = image
-          lastDrawn = -1
-          resolve()
-        }
-        image.onerror = () => resolve()
-        image.src = heroFrameSrc(index + 1)
-      })
+    const startLoop = () => {
+      if (!running || looping) return
+      looping = true
+      lastTs = 0
+      raf = window.requestAnimationFrame(tick)
+    }
+
+    const loadFrame = async (index: number) => {
+      if (frames[index] || !running) return
+      const image = new Image()
+      image.decoding = 'async'
+      image.src = heroFrameSrc(index + 1)
+      try {
+        await image.decode()
+      } catch {
+        await new Promise<void>((resolve) => {
+          if (image.complete && image.naturalWidth > 0) {
+            resolve()
+            return
+          }
+          image.onload = () => resolve()
+          image.onerror = () => resolve()
+        })
+      }
+      if (!running || image.naturalWidth === 0) return
+      frames[index] = image
+      await ensureBitmap(index)
+      const needed = Math.round(current * (HERO_FRAME_COUNT - 1))
+      if (needed === index) {
+        lastDrawn = -1
+        draw()
+      }
+    }
 
     const loadPool = async (indexes: number[]) => {
       const queue = [...indexes]
@@ -288,48 +416,57 @@ export function Hero() {
       if (!running) return
       draw()
 
-      const coarse: number[] = []
-      for (let index = PRELOAD_STRIDE; index < HERO_FRAME_COUNT; index += PRELOAD_STRIDE) {
-        coarse.push(index)
-      }
-      if (coarse[coarse.length - 1] !== HERO_FRAME_COUNT - 1) {
-        coarse.push(HERO_FRAME_COUNT - 1)
-      }
-      await loadPool(coarse)
-      if (!running) return
-
-      const rest: number[] = []
-      for (let index = 1; index < HERO_FRAME_COUNT; index += 1) {
-        if (!frames[index]) rest.push(index)
-      }
+      const rest = Array.from({ length: HERO_FRAME_COUNT - 1 }, (_, index) => index + 1)
       await loadPool(rest)
+      if (running) stage.dataset.frames = 'ready'
+    }
+
+    const onScroll = () => {
+      target = readProgress()
+      if (Math.abs(target - current) >= SETTLE_EPSILON) startLoop()
+      else {
+        current = target
+        draw()
+      }
+    }
+
+    const syncViewport = (force = false) => {
+      const changed = measureStage(force)
+      if (!changed && !force) {
+        cacheScrollMetrics()
+        return
+      }
+      resizeCanvas()
+      lastDrawn = -1
+      current = readProgress()
+      target = current
+      draw()
     }
 
     const onResize = () => {
-      const changed = measureStage()
-      if (!changed) return
-      lastDrawn = -1
-      draw()
+      syncViewport()
     }
 
     const onOrientation = () => {
-      measureStage(true)
-      lastDrawn = -1
-      draw()
+      syncViewport(true)
     }
 
     measureStage(true)
     resizeCanvas()
+    current = readProgress()
+    target = current
     paintBeats(0)
-    raf = window.requestAnimationFrame(tick)
     void preload()
+    window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize)
     window.addEventListener('orientationchange', onOrientation)
     reduceMotion.addEventListener('change', onOrientation)
 
     return () => {
       running = false
-      window.cancelAnimationFrame(raf)
+      stopLoop()
+      for (let index = 0; index < HERO_FRAME_COUNT; index += 1) releaseBitmap(index)
+      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
       window.removeEventListener('orientationchange', onOrientation)
       reduceMotion.removeEventListener('change', onOrientation)
