@@ -485,7 +485,7 @@ export function Hero() {
             Shared Ownership
           </h1>
           <p className="hero-lead">
-            Secluded, off-grid sanctuaries you can visit and own through shares, not just stays.
+            Connecting People to the Places that Connect Humans to Nature
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#properties">

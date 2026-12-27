@@ -482,9 +482,10 @@ p {
 }
 
 .hero-lead {
-  max-width: 38ch;
+  max-width: 100%;
   color: var(--fg);
   font-size: clamp(1rem, 1.4vw, 1.15rem);
+  text-wrap: balance;
 }
 
 .hero-actions {
