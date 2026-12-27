@@ -480,9 +480,9 @@ export function Hero() {
 
         <div className="hero-copy" ref={copyRef}>
           <h1 id="hero-title">
-            Find your escape.
+            Intentional Living
             <br />
-            Own a part of it.
+            Shared Ownership
           </h1>
           <p className="hero-lead">
             Secluded, off-grid sanctuaries you can visit and own through shares, not just stays.
