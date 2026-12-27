@@ -11,7 +11,7 @@ export function Footer({ onOpenPaper }: FooterProps) {
         <div className="footer-grid">
           <div>
             <div className="footer-brand">
-              <Wordmark />
+              <Wordmark className="brand-mark" />
             </div>
             <p className="prose" style={{ marginTop: '1rem' }}>
               Destination layer for real-world assets. More than somewhere to go. Something to be
