@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Wordmark } from './Wordmark'
 
 const links = [
@@ -14,28 +14,48 @@ type HeaderProps = {
 
 export function Header({ onConnect }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [solid, setSolid] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const update = () => {
-      const properties = document.getElementById('properties')
-      if (!properties) {
-        setSolid(window.scrollY > 8)
-        return
-      }
-      const header = document.querySelector('.site-header')
-      const headerHeight = header?.getBoundingClientRect().height ?? 72
-      setSolid(properties.getBoundingClientRect().top <= headerHeight + 1)
+    const header = headerRef.current
+    if (!header) return
+
+    const applySolid = (next: boolean) => {
+      header.dataset.solid = next || menuOpen ? 'true' : 'false'
     }
 
+    let lastSolid: boolean | null = null
+    let solidAt = 8
+    const cacheMetrics = () => {
+      const headerHeight = header.offsetHeight || 72
+      const properties = document.getElementById('properties')
+      solidAt = properties
+        ? properties.getBoundingClientRect().top + window.scrollY - headerHeight - 16
+        : 8
+    }
+    const update = () => {
+      const next = window.scrollY >= solidAt
+      if (next === lastSolid && !menuOpen) return
+      lastSolid = next
+      applySolid(next)
+    }
+    const onResize = () => {
+      cacheMetrics()
+      lastSolid = null
+      update()
+    }
+
+    cacheMetrics()
     update()
     window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    window.addEventListener('resize', onResize)
+    window.addEventListener('load', onResize)
     return () => {
       window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('load', onResize)
     }
-  }, [])
+  }, [menuOpen])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -55,7 +75,7 @@ export function Header({ onConnect }: HeaderProps) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header" data-solid={solid || menuOpen}>
+      <header className="site-header" ref={headerRef} data-solid={menuOpen ? 'true' : 'false'}>
         <div className="header-inner">
           <a className="brand" href="#top" aria-label="WASLOST home">
             <Wordmark className="brand-mark" />
