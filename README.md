@@ -47,7 +47,7 @@ Connect offers Passkey / Email Escrow and Web3 Wallet as preview options. Choosi
 
 ## Hero frame sequence
 
-The hero scrubs a WebP frame sequence in `public/hero-frames/` across a long native-scroll runway. Playback pins decoded frames as `ImageBitmap`s, paints one crisp frame at a time, and damps scroll progress on `requestAnimationFrame` without hijacking native scroll. `prefers-reduced-motion: reduce` keeps a static `100svh` fallback. The raw source video is not shipped in `public/`.
+The hero scrubs a WebP frame sequence in `public/hero-frames/` across a long native-scroll runway. Playback pins decoded frames as `ImageBitmap`s, blits one crisp 1280×738 frame at a time onto a native-resolution canvas, and damps scroll progress on `requestAnimationFrame` without hijacking native scroll. `prefers-reduced-motion: reduce` keeps a static `100svh` fallback. The raw source video is not shipped in `public/`.
 
 To rebuild the sequence from a new drone or property `.mp4`:
 

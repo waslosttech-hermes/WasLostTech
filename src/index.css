@@ -727,7 +727,6 @@ p {
   margin-top: -34svh;
   background: var(--bg);
   border-top: 1px solid var(--line);
-  box-shadow: 0 -18px 32px oklch(0.08 0.012 152 / 0.42);
 }
 
 .properties-intro {

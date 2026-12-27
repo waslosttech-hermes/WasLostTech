@@ -7,6 +7,8 @@ const PRELOAD_WORKERS = 8
 const HEIGHT_LOCK_PX = 80
 const DAMP_TAU = 0.072
 const SETTLE_EPSILON = 0.00035
+const FRAME_WIDTH = 1280
+const FRAME_HEIGHT = 738
 
 function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value))
@@ -29,32 +31,6 @@ function fadeWindow(
   if (progress < fadeInEnd) return smoothstep(fadeInStart, fadeInEnd, progress)
   if (progress <= fadeOutStart) return 1
   return 1 - smoothstep(fadeOutStart, fadeOutEnd, progress)
-}
-
-function drawCover(
-  ctx: CanvasRenderingContext2D,
-  image: CanvasImageSource,
-  imageWidth: number,
-  imageHeight: number,
-  width: number,
-  height: number,
-) {
-  const imageRatio = imageWidth / imageHeight
-  const canvasRatio = width / height
-  let drawWidth = width
-  let drawHeight = height
-  let offsetX = 0
-  let offsetY = 0
-
-  if (imageRatio > canvasRatio) {
-    drawWidth = height * imageRatio
-    offsetX = (width - drawWidth) / 2
-  } else {
-    drawHeight = width / imageRatio
-    offsetY = (height - drawHeight) / 2
-  }
-
-  ctx.drawImage(image, offsetX, offsetY, drawWidth, drawHeight)
 }
 
 function setBeat(
@@ -112,7 +88,6 @@ export function Hero() {
     const bitmapPending = new Set<number>()
     const ctx = canvas.getContext('2d', { alpha: false })
     if (!ctx) return
-    const coarsePointer = window.matchMedia('(pointer: coarse)')
 
     let raf = 0
     let looping = false
@@ -121,10 +96,9 @@ export function Hero() {
     let target = 0
     let lastDrawn = -1
     let lastTs = 0
-    let cssWidth = 0
-    let cssHeight = 0
     let lockedWidth = 0
     let lockedHeight = 0
+    let canvasReady = false
     let runwayTop = 0
     let scrollable = 1
     let lastChapter = ''
@@ -205,29 +179,16 @@ export function Hero() {
     }
 
     const resizeCanvas = () => {
-      const nextWidth = lockedWidth || stage.clientWidth
-      const nextHeight = lockedHeight || stage.clientHeight
-      const dprCap = coarsePointer.matches ? 1.75 : 2
-      const dpr = Math.min(window.devicePixelRatio || 1, dprCap)
-      const pixelWidth = Math.max(1, Math.round(nextWidth * dpr))
-      const pixelHeight = Math.max(1, Math.round(nextHeight * dpr))
-      if (
-        nextWidth === cssWidth &&
-        nextHeight === cssHeight &&
-        canvas.width === pixelWidth &&
-        canvas.height === pixelHeight
-      ) {
+      if (canvasReady && canvas.width === FRAME_WIDTH && canvas.height === FRAME_HEIGHT) {
         return false
       }
-      cssWidth = nextWidth
-      cssHeight = nextHeight
-      canvas.width = pixelWidth
-      canvas.height = pixelHeight
-      canvas.style.width = `${nextWidth}px`
-      canvas.style.height = `${nextHeight}px`
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.imageSmoothingEnabled = true
-      ctx.imageSmoothingQuality = 'medium'
+      canvas.width = FRAME_WIDTH
+      canvas.height = FRAME_HEIGHT
+      canvas.style.width = '100%'
+      canvas.style.height = '100%'
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.imageSmoothingEnabled = false
+      canvasReady = true
       lastDrawn = -1
       return true
     }
@@ -246,7 +207,7 @@ export function Hero() {
       const opening = reduced ? 1 : 1 - fadeWindow(progress, 0.16, 0.22, 1, 1.01)
       const approach = reduced ? 1 : fadeWindow(progress, 0.26, 0.3, 0.44, 0.48)
       const figures = reduced ? 1 : fadeWindow(progress, 0.54, 0.58, 0.7, 0.74)
-      const arrival = reduced ? 1 : fadeWindow(progress, 0.79, 0.83, 0.92, 0.96)
+      const arrival = reduced ? 1 : fadeWindow(progress, 0.79, 0.83, 0.9, 0.94)
       const prompt = reduced ? 0 : opening
       const openingLift = reduced ? 0 : (1 - opening) * -22
       const approachLift = reduced ? 0 : (1 - approach) * 16
@@ -314,18 +275,14 @@ export function Hero() {
     }
 
     const draw = () => {
-      if (cssWidth === 0 || cssHeight === 0) resizeCanvas()
+      if (!canvasReady) resizeCanvas()
       const frameIndex = Math.round(current * (HERO_FRAME_COUNT - 1))
       const nearest = nearestFrame(frameIndex)
       if (nearest) {
         const exact = nearest.index === frameIndex
         const source = nearest.bitmap ?? nearest.image
         if (source && (exact ? frameIndex !== lastDrawn : nearest.index !== lastDrawn)) {
-          const sourceWidth = nearest.bitmap ? nearest.bitmap.width : nearest.image!.naturalWidth
-          const sourceHeight = nearest.bitmap ? nearest.bitmap.height : nearest.image!.naturalHeight
-          ctx.fillStyle = 'oklch(0.155 0.014 152)'
-          ctx.fillRect(0, 0, cssWidth, cssHeight)
-          drawCover(ctx, source, sourceWidth, sourceHeight, cssWidth, cssHeight)
+          ctx.drawImage(source, 0, 0, FRAME_WIDTH, FRAME_HEIGHT)
           lastDrawn = exact ? frameIndex : nearest.index
           if (stage.dataset.ready !== 'true') stage.dataset.ready = 'true'
         }
@@ -372,8 +329,11 @@ export function Hero() {
       raf = window.requestAnimationFrame(tick)
     }
 
+    const loadingFrames = new Set<number>()
+
     const loadFrame = async (index: number) => {
-      if (frames[index] || !running) return
+      if (frames[index] || loadingFrames.has(index) || !running) return
+      loadingFrames.add(index)
       const image = new Image()
       image.decoding = 'async'
       image.src = heroFrameSrc(index + 1)
@@ -389,22 +349,41 @@ export function Hero() {
           image.onerror = () => resolve()
         })
       }
+      loadingFrames.delete(index)
       if (!running || image.naturalWidth === 0) return
       frames[index] = image
-      await ensureBitmap(index)
       const needed = Math.round(current * (HERO_FRAME_COUNT - 1))
+      await ensureBitmap(index)
       if (needed === index) {
         lastDrawn = -1
         draw()
       }
     }
 
-    const loadPool = async (indexes: number[]) => {
-      const queue = [...indexes]
+    const pendingFrames = new Set(
+      Array.from({ length: HERO_FRAME_COUNT }, (_, index) => index).filter((index) => index !== 0),
+    )
+
+    const takeNextFrame = () => {
+      const center = Math.round(current * (HERO_FRAME_COUNT - 1))
+      let best = -1
+      let bestDistance = HERO_FRAME_COUNT
+      for (const index of pendingFrames) {
+        const distance = Math.abs(index - center)
+        if (distance < bestDistance) {
+          best = index
+          bestDistance = distance
+        }
+      }
+      if (best >= 0) pendingFrames.delete(best)
+      return best
+    }
+
+    const loadPool = async () => {
       const workers = Array.from({ length: PRELOAD_WORKERS }, async () => {
-        while (queue.length > 0 && running) {
-          const next = queue.shift()
-          if (next === undefined) return
+        while (running) {
+          const next = takeNextFrame()
+          if (next < 0) return
           await loadFrame(next)
         }
       })
@@ -415,9 +394,16 @@ export function Hero() {
       await loadFrame(0)
       if (!running) return
       draw()
-
-      const rest = Array.from({ length: HERO_FRAME_COUNT - 1 }, (_, index) => index + 1)
-      await loadPool(rest)
+      await loadPool()
+      const pending = Array.from({ length: HERO_FRAME_COUNT }, (_, index) => index)
+      const workers = Array.from({ length: PRELOAD_WORKERS }, async () => {
+        while (pending.length > 0 && running) {
+          const next = pending.shift()
+          if (next === undefined) return
+          await ensureBitmap(next)
+        }
+      })
+      await Promise.all(workers)
       if (running) stage.dataset.frames = 'ready'
     }
 
@@ -436,7 +422,6 @@ export function Hero() {
         cacheScrollMetrics()
         return
       }
-      resizeCanvas()
       lastDrawn = -1
       current = readProgress()
       target = current
