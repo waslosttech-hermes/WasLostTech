@@ -8,9 +8,7 @@ const HEIGHT_LOCK_PX = 80
 const DAMP_TAU = 0.072
 const SETTLE_EPSILON = 0.00035
 const FRAME_WIDTH = 1280
-const FRAME_HEIGHT = 720
-const FLAGSHIP_NAME = 'Pacific Cliffside Sanctuary'
-const FLAGSHIP_LOCATION = 'Costa Rica Pacific Coast'
+const FRAME_HEIGHT = 738
 
 function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value))
@@ -239,7 +237,7 @@ export function Hero() {
       if (scrimRef.current) {
         const reveal = reduced ? 0 : fadeWindow(progress, 0.22, 0.3, 0.5, 0.56)
         const textNeed = Math.max(opening, approach * 0.88, figures * 0.92, arrival)
-        const scrim = reduced ? 1 : clamp(0.58 + textNeed * 0.38 - reveal * 0.12)
+        const scrim = reduced ? 1 : clamp(0.46 + textNeed * 0.5 - reveal * 0.2)
         const nextScrim = scrim.toFixed(3)
         if (lastScrim !== nextScrim) {
           scrimRef.current.style.opacity = nextScrim
@@ -472,17 +470,11 @@ export function Hero() {
           className="hero-fallback"
           ref={fallbackRef}
           src={heroFrameSrc(1)}
-          alt="Costa Rica Pacific cliffside sanctuary overlooking a palm cove"
+          alt=""
           width={1280}
-          height={720}
+          height={738}
         />
-        <canvas
-          className="hero-canvas"
-          ref={canvasRef}
-          width={1280}
-          height={720}
-          aria-hidden="true"
-        />
+        <canvas className="hero-canvas" ref={canvasRef} aria-hidden="true" />
         <div className="hero-scrim" ref={scrimRef} />
         <div className="hero-arrival-scrim" ref={arrivalScrimRef} aria-hidden="true" />
 
@@ -506,10 +498,11 @@ export function Hero() {
         </div>
 
         <div className="hero-approach" ref={approachRef}>
-          <p className="hero-callout-title">{FLAGSHIP_NAME}</p>
-          <p>{FLAGSHIP_LOCATION}</p>
+          <p className="hero-callout-title">{alpine.name}</p>
+          <p>{alpine.location}</p>
+          <p className="mono">{alpine.coords}</p>
           <p className="hero-callout-copy">
-            A glass sanctuary on the Costa Rica Pacific cliffside, held in a property-level SPV.
+            Twelve off-grid glass sanctuaries held in a property-level SPV.
           </p>
         </div>
 
@@ -533,7 +526,7 @@ export function Hero() {
 
         <div className="hero-arrival" ref={arrivalRef}>
           <p className="hero-arrival-title">Your sanctuary awaits</p>
-          <p>Take a share of the Pacific cliffside sanctuary from $100.</p>
+          <p>Take a share of the Alpine Meadow Cluster from $100.</p>
           <a className="btn btn-primary" href="#properties">
             Explore sanctuaries
           </a>
