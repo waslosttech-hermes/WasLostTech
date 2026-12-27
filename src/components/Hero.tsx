@@ -489,10 +489,10 @@ export function Hero() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#properties">
-              Explore properties
+              Explore Spaces
             </a>
             <a className="btn btn-secondary" href="#owners">
-              Fund your property
+              List Your Space
             </a>
           </div>
         </div>
