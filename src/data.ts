@@ -1,88 +1,116 @@
-export type PropertyId = 'alpine' | 'cliff'
+export type PropertyId = 'nicoya' | 'manitoulin'
+
+export type PropertyMetric = {
+  label: string
+  value: string
+  accent?: boolean
+}
 
 export type Property = {
   id: PropertyId
   name: string
   location: string
-  coords: string
+  badge: string
   summary: string
   description: string
   image: string
   imageAlt: string
-  raise: string
-  fundedLabel: string
-  fundedValue: number
-  yieldPct: number
-  yieldLabel: string
-  sharePriceLabel: string
-  unitsLabel: string
-  structureNote: string
+  imageWidth: number
+  imageHeight: number
+  href?: string
+  hrefLabel?: string
+  metrics: PropertyMetric[]
 }
-
-export const UNIT_PRICE = 100
-export const MIN_UNITS = 1
-export const MAX_UNITS = 500
-export const DEFAULT_UNITS = 25
 
 export const properties: Record<PropertyId, Property> = {
-  alpine: {
-    id: 'alpine',
-    name: 'Alpine Meadow Cluster',
-    location: 'Valais, Switzerland',
-    coords: '46.2044° N, 7.3601° E',
+  nicoya: {
+    id: 'nicoya',
+    name: 'WLSN: Nicoya, Costa Rica',
+    location: 'Nicoya, Costa Rica',
+    badge: 'Flagship Sanctuary',
     summary:
-      'Fractional ownership of 12 off-grid glass sanctuaries in the Swiss Alps. 12,000 units total with quarterly rental yields.',
+      'The flagship blueprint. The rest of the WASLOST network builds on the WLSN model and framework.',
     description:
-      'Twelve off-grid glass sanctuaries set in the Swiss Alps. Each $100 share is a Class A unit in a property-level SPV, with quarterly rental distributions and priority owner booking rates.',
-    image:
-      'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2400&q=85',
-    imageAlt: 'Alpine meadow and mountain landscape at the Alpine Meadow Cluster',
-    raise: '$1.2M',
-    fundedLabel: '78%',
-    fundedValue: 78,
-    yieldPct: 8.4,
-    yieldLabel: '8.4% est. net',
-    sharePriceLabel: '$100 / share',
-    unitsLabel: '12,000 units',
-    structureNote: 'SPV per property',
+      'Off-grid glass sanctuary set on the Rainforest / Pacific Coast. A token launch funds the seed capital and finances the off-grid sanctuary build. Token holders receive dividends from the sanctuary. WLSN: Nicoya is the flagship blueprint—the rest of the WASLOST network builds on the WLSN model and framework.',
+    image: '/images/wlsn-nicoya.webp',
+    imageAlt:
+      'Rainforest meeting the Pacific Coast from a coastal bluff at WLSN: Nicoya, Costa Rica',
+    imageWidth: 1920,
+    imageHeight: 1080,
+    metrics: [
+      { label: 'Role', value: 'Flagship Sanctuary' },
+      { label: 'Setting', value: 'Rainforest / Pacific Coast' },
+      { label: 'Funding', value: 'Token Launch → Seed & Build' },
+      { label: 'Returns', value: 'Holder Dividends', accent: true },
+      { label: 'Framework', value: 'WLSN Model' },
+    ],
   },
-  cliff: {
-    id: 'cliff',
-    name: 'North Atlantic Ocean Cliff',
-    location: 'Cornwall, UK',
-    coords: '50.4155° N, 5.0737° W',
+  manitoulin: {
+    id: 'manitoulin',
+    name: 'Manitoulin Eco Park',
+    location: 'Tehkummah, Ontario, Canada',
+    badge: 'Network Sample — Onboarding Pipeline',
     summary:
-      'Cantilevered glass retreat situated on rugged Atlantic cliffs. Powered by wave micro-turbines and solar storage.',
+      'A verified network sample from the onboarding pipeline, scaling on the WLSN model and framework.',
     description:
-      'A cantilevered glass retreat on rugged Atlantic cliffs, powered by wave micro-turbines and solar storage. Shares are issued at $100 per unit against an $850K target raise.',
-    image:
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=2400&q=85',
-    imageAlt: 'Contemporary cliffside house overlooking the North Atlantic',
-    raise: '$850K',
-    fundedLabel: '42%',
-    fundedValue: 42,
-    yieldPct: 9.1,
-    yieldLabel: '9.1% est. net',
-    sharePriceLabel: '$100 / share',
-    unitsLabel: '8,500 units',
-    structureNote: 'USD-First Escrow',
+      '268 deeded acres in Tehkummah, Ontario, Canada. Canada’s first commercial RASC Dark Sky Preserve, operating since 2021 with two campgrounds, cabins, bunkies, tipis, and astronomy programming.',
+    image: '/images/manitoulin-eco-park.webp',
+    imageAlt:
+      'Star-filled night sky over a northern forest campground, representing a dark-sky eco-park',
+    imageWidth: 1800,
+    imageHeight: 1440,
+    href: 'https://www.manitoulinecopark.com/',
+    hrefLabel: 'manitoulinecopark.com',
+    metrics: [
+      { label: 'Land', value: '268 deeded acres' },
+      { label: 'Designation', value: 'RASC Dark Sky Preserve' },
+      { label: 'Operating', value: 'Since 2021' },
+      { label: 'Program', value: 'Campgrounds, cabins, astronomy' },
+    ],
   },
 }
 
-export const propertyList = [properties.alpine, properties.cliff]
+export const propertyList = [properties.nicoya, properties.manitoulin]
+
+export const wlsnLifecycle = [
+  {
+    step: '01',
+    title: 'Token Launch & Seed',
+    body: 'A token launch funds the seed capital for WLSN: Nicoya, the flagship sanctuary.',
+  },
+  {
+    step: '02',
+    title: 'Sanctuary Build',
+    body: 'Seed capital finances the off-grid glass sanctuary on the Rainforest / Pacific Coast.',
+  },
+  {
+    step: '03',
+    title: 'Holder Dividends',
+    body: 'Token holders receive dividends from the sanctuary.',
+  },
+  {
+    step: '04',
+    title: 'Network Framework',
+    body: 'The rest of the WASLOST network builds on the WLSN model across 300+ onboarding sites.',
+  },
+] as const
 
 export const howItWorks = [
   {
-    title: 'Property onboarding',
-    body: 'Off-grid retreats and land builds are papered into dedicated Special Purpose Vehicles (SPVs).',
+    title: 'Token launch',
+    body: 'A token launch funds the seed capital for WLSN: Nicoya and finances the off-grid sanctuary build.',
   },
   {
-    title: 'Fractional tokenization',
-    body: 'Shares are issued at accessible unit pricing ($100/unit) for seekers and investors.',
+    title: 'Sanctuary build',
+    body: 'WLSN: Nicoya rises as an off-grid glass sanctuary on the Rainforest / Pacific Coast—the flagship blueprint.',
   },
   {
-    title: 'Dual returns',
-    body: 'Owners earn quarterly rental distributions and priority discounted booking access for personal escapes.',
+    title: 'Holder dividends',
+    body: 'Token holders receive dividends from the sanctuary.',
+  },
+  {
+    title: 'Network onboarding',
+    body: '300+ off-grid sites onboard to the WASLOST network, scaling on the WLSN model and framework.',
   },
 ] as const
 
@@ -91,24 +119,26 @@ export const whitePaper = {
   problem:
     'Sanctuaries and off-grid retreats that restore people are too expensive to own and too fragmented to find. Hundreds sit half-built, dreaming of capital and skills.',
   bridge:
-    'Fractional ownership of turnkey, secluded properties into Class A units. Access capital, skills, and community.',
+    'WLSN: Nicoya is the flagship blueprint. A token launch funds the seed capital and finances the off-grid sanctuary build. Token holders receive dividends from the sanctuary. The rest of the WASLOST network builds on the WLSN model and framework.',
   economics: [
-    { label: 'Target raise', value: '$1.2M (12,000 units @ $100)' },
-    { label: 'Operating receipts', value: '$240,000' },
-    { label: 'Payout per unit', value: '$4.1667 / unit' },
+    { label: 'Flagship', value: 'WLSN: Nicoya, Costa Rica' },
+    { label: 'Setting', value: 'Rainforest / Pacific Coast' },
+    { label: 'Funding', value: 'Token Launch → Seed & Build' },
+    { label: 'Returns', value: 'Holder Dividends' },
+    { label: 'Network', value: '300+ sites onboarding' },
   ],
-  legal: [
-    'SPV per property (no cross-property claims)',
-    'One unit, one claim legal representation',
-    'USD-first primary settlement via escrow',
+  framework: [
+    'WLSN: Nicoya is the flagship sanctuary and the blueprint for the network.',
+    'A token launch funds seed capital and finances the off-grid sanctuary build.',
+    'Token holders receive dividends from the sanctuary.',
+    '300+ off-grid sites are onboarding to the WASLOST network on the WLSN model and framework.',
   ],
-  timeline: '$100K, 90 days, 3 artifacts',
 } as const
 
 export const ownerCategories = [
   'Off-Grid Cabin',
-  'Coastal Cliffhouse',
-  'Mountain Sanctuary',
+  'Glass Sanctuary',
+  'Dark Sky / Eco Park',
   'Eco Village / Farm',
 ] as const
 
@@ -119,11 +149,4 @@ export function formatUsd(value: number, digits = 0) {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   }).format(value)
-}
-
-export function estimatePayout(units: number, yieldPct: number) {
-  const investment = units * UNIT_PRICE
-  const annual = investment * (yieldPct / 100)
-  const quarterly = annual / 4
-  return { investment, annual, quarterly }
 }

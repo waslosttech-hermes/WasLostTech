@@ -6,11 +6,11 @@ export function HowItWorks() {
       <div className="wrap">
         <p className="section-kicker">How WASLOST works</p>
         <h2 className="section-title" id="how-title">
-          From land to a legal claim
+          From token launch to the network
         </h2>
         <p className="prose" style={{ marginTop: '1.1rem' }}>
-          The path is architectural: a sanctuary is papered, units are issued, and owners receive
-          both rental distributions and booking access.
+          The path follows the WLSN model: a token launch funds the seed and the sanctuary build,
+          holders receive dividends, and 300+ sites onboard to the network.
         </p>
 
         <div className="sequence">

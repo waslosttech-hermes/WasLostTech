@@ -2,7 +2,7 @@
 
 Live site: [https://waslost.tech/](https://waslost.tech/)
 
-Production landing page for WASLOST, the destination layer for real-world assets. The site rebuilds the original Google Sites hero into a full multi-section page while keeping the source copy, property figures, wordmark, photography, calculator math, and White Paper text.
+Production landing page for WASLOST, the destination layer for real-world assets. The site presents the WLSN flagship, a verified network sample, and the 300+ site onboarding pipeline while keeping the approved hero opening, wordmark, and scroll-scrubbed fly-through.
 
 ## Stack
 
@@ -29,9 +29,9 @@ Pushes to `main` build the site and deploy it to [https://waslost.tech/](https:/
 ## Page structure
 
 - Header with the WASLOST wordmark, section links, and Connect
-- Scroll-scrubbed Alpine sanctuary fly-through hero with a four-beat native scroll sequence
-- Properties and sanctuary structure, including the Alpine Meadow Cluster and North Atlantic Ocean Cliff switcher, SPV per property, and USD-First Escrow
-- Share economics calculator with a 1 to 500 unit slider at $100 per unit
+- Scroll-scrubbed sanctuary fly-through hero with a four-beat native scroll sequence
+- Properties: WLSN: Nicoya, Costa Rica as the flagship, Manitoulin Eco Park as a network sample, and the 300+ onboarding-sites callout
+- WLSN Model and Network Architecture, covering token launch, sanctuary build, holder dividends, and network replication
 - How WASLOST works
 - For property owners, with a local inquiry draft
 - White Paper v1.0, plus a full reader modal
@@ -39,11 +39,11 @@ Pushes to `main` build the site and deploy it to [https://waslost.tech/](https:/
 
 ## Notes on figures and preview states
 
-Calculator quarterly and annual amounts are illustrative projections. They apply the selected sanctuary's stated estimated net yield to the chosen unit count. They are not a forecast or an offer.
+The page uses only verified listing facts. It does not publish token supply, raise targets, dividend percentages, coordinates, or invented timelines.
 
 The owner inquiry form validates locally and then shows a draft summary. Backend submission is not wired, and the page says so.
 
-Connect offers Passkey / Email Escrow and Web3 Wallet as preview options. Choosing one does not start a live session.
+Connect offers Passkey / Email and Web3 Wallet as preview options. Choosing one does not start a live session.
 
 ## Hero frame sequence
 
@@ -65,4 +65,4 @@ If you change the frame count, update `HERO_FRAME_COUNT` in `src/heroFrames.ts` 
 
 ## Source material
 
-Property data, White Paper language, How It Works steps, and Unsplash photography URLs come from the original WASLOST hero embed. No additional metrics, testimonials, or partner claims were added.
+WLSN: Nicoya copy and photography come from the owner brief and the uploaded Costa Rica coastal bluff photo. Manitoulin Eco Park details are the verified Tier 1 listing: 268 deeded acres, Canada’s first commercial RASC Dark Sky Preserve, operating since 2021 with two campgrounds, cabins, bunkies, tipis, and astronomy programming. The Manitoulin card uses a licensed dark-sky forest visual, not a photograph of the park itself. No token supply, raise target, dividend percentage, coordinates, or timeline figures were added.

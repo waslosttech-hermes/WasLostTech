@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { properties } from '../data'
 import { HERO_FRAME_COUNT, heroFrameSrc } from '../heroFrames'
 
-const alpine = properties.alpine
+const flagship = properties.nicoya
 const PRELOAD_WORKERS = 8
 const HEIGHT_LOCK_PX = 80
 const DAMP_TAU = 0.072
@@ -498,35 +498,34 @@ export function Hero() {
         </div>
 
         <div className="hero-approach" ref={approachRef}>
-          <p className="hero-callout-title">{alpine.name}</p>
-          <p>{alpine.location}</p>
-          <p className="mono">{alpine.coords}</p>
+          <p className="hero-callout-title">{flagship.name}</p>
+          <p className="mono">Rainforest / Pacific Coast</p>
           <p className="hero-callout-copy">
-            Twelve off-grid glass sanctuaries held in a property-level SPV.
+            Off-grid glass sanctuary. The flagship blueprint for the WASLOST network.
           </p>
         </div>
 
         <div className="hero-figures" ref={figuresRef}>
-          <p className="hero-callout-title">Shares, not just stays</p>
+          <p className="hero-callout-title">WLSN token model</p>
           <dl className="hero-figure-grid">
             <div>
-              <dt className="sr-only">Share price</dt>
-              <dd className="mono">{alpine.sharePriceLabel}</dd>
+              <dt className="sr-only">Funding</dt>
+              <dd className="mono">Token Launch → Seed & Build</dd>
             </div>
             <div>
-              <dt className="sr-only">Target raise</dt>
-              <dd className="mono">{alpine.raise} target raise</dd>
+              <dt className="sr-only">Returns</dt>
+              <dd className="mono">Holder Dividends</dd>
             </div>
             <div>
-              <dt className="sr-only">Estimated net yield</dt>
-              <dd className="mono">{alpine.yieldLabel}</dd>
+              <dt className="sr-only">Framework</dt>
+              <dd className="mono">WLSN Model</dd>
             </div>
           </dl>
         </div>
 
         <div className="hero-arrival" ref={arrivalRef}>
           <p className="hero-arrival-title">Your sanctuary awaits</p>
-          <p>Take a share of the Alpine Meadow Cluster from $100.</p>
+          <p>WLSN: Nicoya, Costa Rica. Token holders receive dividends from the sanctuary.</p>
           <a className="btn btn-primary" href="#properties">
             Explore sanctuaries
           </a>

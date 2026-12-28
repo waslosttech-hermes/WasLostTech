@@ -22,19 +22,19 @@ export function Footer({ onOpenPaper }: FooterProps) {
             <a href="#properties">Properties</a>
             <a href="#how-it-works">How It Works</a>
             <a href="#owners">For Owners</a>
-            <a href="#calculator">Share economics</a>
+            <a href="#wlsn-model">WLSN Model</a>
           </nav>
           <div className="footer-nav">
             <a href="#white-paper">White Paper v1.0</a>
             <button type="button" onClick={onOpenPaper}>
               Open White Paper reader
             </button>
-            <p className="muted">Shares, not just stays</p>
+            <p className="muted">WLSN Model and framework</p>
           </div>
         </div>
         <div className="footer-bottom">
           <span>WASLOST</span>
-          <span>SPV per property, USD-First Escrow</span>
+          <span>WLSN Model, 300+ sites onboarding</span>
         </div>
       </div>
     </footer>
