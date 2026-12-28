@@ -14,8 +14,8 @@ export function WhitePaper({ onOpenReader }: WhitePaperProps) {
             The destination layer for real&#8209;world assets
           </h2>
           <p className="prose">
-            The current paper sets out the problem, the bridge, the unit math, and the legal
-            structure that keeps each sanctuary isolated.
+            The current paper sets out the problem, the WLSN bridge, the flagship framework, and
+            how the WASLOST network replicates that model.
           </p>
           <div>
             <button type="button" className="btn btn-secondary" onClick={onOpenReader}>
@@ -34,7 +34,7 @@ export function WhitePaper({ onOpenReader }: WhitePaperProps) {
             <p className="prose">{whitePaper.bridge}</p>
           </article>
           <article>
-            <h3>Unit economics</h3>
+            <h3>WLSN framework</h3>
             <dl className="econ-list">
               {whitePaper.economics.map((row) => (
                 <div key={row.label}>
@@ -45,9 +45,9 @@ export function WhitePaper({ onOpenReader }: WhitePaperProps) {
             </dl>
           </article>
           <article>
-            <h3>Legal and SPV structure</h3>
+            <h3>WLSN Model and Network Framework</h3>
             <ul className="legal-list prose">
-              {whitePaper.legal.map((item) => (
+              {whitePaper.framework.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
@@ -62,7 +62,7 @@ export function WhitePaperReader() {
   return (
     <div className="paper-chapters paper-reader">
       <p className="prose">
-        White Paper v1.0. Execution timeline: {whitePaper.timeline}.
+        White Paper v1.0. WLSN: Nicoya is the flagship blueprint for the WASLOST network.
       </p>
       <article>
         <h3>The problem</h3>
@@ -73,7 +73,7 @@ export function WhitePaperReader() {
         <p className="prose">{whitePaper.bridge}</p>
       </article>
       <article>
-        <h3>Unit economics</h3>
+        <h3>WLSN framework</h3>
         <dl className="econ-list">
           {whitePaper.economics.map((row) => (
             <div key={row.label}>
@@ -84,9 +84,9 @@ export function WhitePaperReader() {
         </dl>
       </article>
       <article>
-        <h3>Built to survive diligence</h3>
+        <h3>WLSN Model and Network Framework</h3>
         <ul className="legal-list prose">
-          {whitePaper.legal.map((item) => (
+          {whitePaper.framework.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>

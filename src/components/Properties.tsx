@@ -22,11 +22,12 @@ export function Properties({ activeId, onSelect }: PropertiesProps) {
         <div className="properties-intro">
           <p className="section-kicker">Sanctuaries</p>
           <h2 className="section-title" id="properties-title">
-            Two places, held as shares
+            Flagship, then the network
           </h2>
           <p className="prose">
-            Each sanctuary is financed as its own vehicle. Seekers can take a $100 unit, receive
-            quarterly rental distributions, and keep priority access for personal stays.
+            WLSN: Nicoya is the flagship sanctuary. A token launch funds the seed capital and
+            finances the off-grid glass sanctuary build. Token holders receive dividends from the
+            sanctuary. The rest of the WASLOST network builds on the WLSN model and framework.
           </p>
           <div className="switcher" role="group" aria-label="Switch featured sanctuary">
             {propertyList.map((property) => (
@@ -56,51 +57,72 @@ export function Properties({ activeId, onSelect }: PropertiesProps) {
               <img
                 src={property.image}
                 alt={property.imageAlt}
-                width={2400}
-                height={1920}
-                loading="lazy"
+                width={property.imageWidth}
+                height={property.imageHeight}
+                loading={index === 0 ? 'eager' : 'lazy'}
                 decoding="async"
               />
             </div>
             <div className="property-copy">
-              <p className="section-kicker">{property.location}</p>
+              <p className="section-kicker">{property.badge}</p>
               <h3>{property.name}</h3>
-              <p className="mono muted">{property.coords}</p>
+              {property.name.includes(property.location) ? null : (
+                <p className="mono muted">{property.location}</p>
+              )}
               <p className="prose">{property.description}</p>
               <div className="metric-row">
-                <div>
-                  <div className="stat-label">Target raise</div>
-                  <div className="stat-value">{property.raise}</div>
-                </div>
-                <div>
-                  <div className="stat-label">Funded</div>
-                  <div className="stat-value">{property.fundedLabel}</div>
-                </div>
-                <div>
-                  <div className="stat-label">Est. net yield</div>
-                  <div className="stat-value accent">{property.yieldLabel}</div>
-                </div>
+                {property.metrics.map((metric) => (
+                  <div key={metric.label}>
+                    <div className="stat-label">{metric.label}</div>
+                    <div className={`stat-value${metric.accent ? ' accent' : ''}`}>
+                      {metric.value}
+                    </div>
+                  </div>
+                ))}
               </div>
-              <p className="muted">
-                {property.sharePriceLabel}, {property.unitsLabel}. {property.summary}
-              </p>
+              <p className="muted">{property.summary}</p>
+              {property.href ? (
+                <p>
+                  <a
+                    className="text-link property-link"
+                    href={property.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {property.hrefLabel}
+                  </a>
+                </p>
+              ) : null}
             </div>
           </article>
         ))}
 
+        <div className="network-callout">
+          <p className="section-kicker">Onboarding network</p>
+          <h3>300+ off-grid sites are onboarding to the WASLOST network</h3>
+          <p className="prose">
+            The network scales on the WLSN model and framework. Landowners who want to list their
+            space can join the onboarding pipeline.
+          </p>
+          <a className="btn btn-secondary" href="#owners">
+            List Your Space
+          </a>
+        </div>
+
         <div className="structure-band">
           <div>
-            <h3>SPV per property</h3>
+            <h3>WLSN Framework</h3>
             <p className="prose">
-              Each sanctuary is papered into a dedicated Special Purpose Vehicle. Claims stay with
-              that property. There are no cross-property claims.
+              A token launch funds the seed capital and finances the off-grid sanctuary build.
+              Token holders receive dividends from the sanctuary. WLSN: Nicoya is the flagship
+              blueprint.
             </p>
           </div>
           <div>
-            <h3>USD-First Escrow</h3>
+            <h3>Network replication</h3>
             <p className="prose">
-              Primary settlement is USD-first through escrow. Class A SPV units represent a legal
-              claim to property revenue.
+              The rest of the WASLOST network builds on the WLSN model and framework, with 300+
+              off-grid sites onboarding.
             </p>
           </div>
         </div>

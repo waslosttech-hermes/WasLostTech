@@ -12,7 +12,7 @@ import { WhitePaper, WhitePaperReader } from './components/WhitePaper'
 import type { PropertyId } from './data'
 
 export default function App() {
-  const [propertyId, setPropertyId] = useState<PropertyId>('alpine')
+  const [propertyId, setPropertyId] = useState<PropertyId>('nicoya')
   const [connectOpen, setConnectOpen] = useState(false)
   const [paperOpen, setPaperOpen] = useState(false)
   const closeConnect = useCallback(() => setConnectOpen(false), [])
@@ -24,7 +24,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Properties activeId={propertyId} onSelect={setPropertyId} />
-        <Calculator propertyId={propertyId} onPropertyChange={setPropertyId} />
+        <Calculator />
         <HowItWorks />
         <Owners />
         <WhitePaper onOpenReader={() => setPaperOpen(true)} />

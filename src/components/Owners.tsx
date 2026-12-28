@@ -33,7 +33,7 @@ function validate(draft: Draft): Errors {
     errors.email = 'Enter a valid email address.'
   }
   if (draft.capital.trim() && !/^\$?[\d,]+(\.\d{1,2})?$/.test(draft.capital.trim())) {
-    errors.capital = 'Use a USD amount such as 1200000 or $1,200,000.'
+    errors.capital = 'Use a USD amount with digits only.'
   }
   return errors
 }
@@ -69,12 +69,12 @@ export function Owners() {
             Fund your property
           </h2>
           <p className="prose" style={{ marginTop: '1.1rem' }}>
-            WASLOST turns secluded retreats into turnkey fractionalized assets. Access capital,
-            skills, and a built-in community without giving up control to institutional developers.
+            300+ off-grid sites are onboarding to the WASLOST network. Landowners can list a space
+            and scale on the WLSN model and framework, with WLSN: Nicoya as the flagship blueprint.
           </p>
           <p className="prose" style={{ marginTop: '1rem' }}>
-            Shares, not just stays: a sanctuary can raise through Class A units while remaining a
-            place people actually go.
+            A token launch funds seed capital and the sanctuary build. Token holders receive
+            dividends from the sanctuary.
           </p>
         </div>
 
@@ -154,7 +154,7 @@ export function Owners() {
                   name="capital"
                   value={draft.capital}
                   onChange={(event) => update('capital', event.target.value)}
-                  placeholder="$1,200,000"
+                  placeholder="Optional USD amount"
                   aria-invalid={Boolean(errors.capital)}
                   aria-describedby={errors.capital ? 'owner-capital-error' : undefined}
                 />
