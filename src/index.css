@@ -278,7 +278,7 @@ p {
 }
 
 .site-header[data-solid="true"] {
-  background: rgb(13 13 14 / 0.96);
+  background: var(--bg-deep);
   border-bottom-color: var(--line);
 }
 
@@ -728,6 +728,7 @@ p {
   margin-top: -34svh;
   background: var(--bg);
   border-top: 1px solid var(--line);
+  box-shadow: 0 -0.75rem 0 var(--bg);
 }
 
 .properties-intro {
@@ -1447,6 +1448,40 @@ p {
 }
 
 @media (max-width: 759px) {
+  .data-table,
+  .data-table tbody,
+  .data-table tr,
+  .data-table th,
+  .data-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .data-table thead {
+    display: none;
+  }
+
+  .data-table tr {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .data-table th,
+  .data-table td {
+    border: 0;
+    padding: 0.12rem 0;
+  }
+
+  .data-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--fg-subtle);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-variant-numeric: normal;
+  }
+
   .hero-runway {
     height: 360vh;
   }

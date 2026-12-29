@@ -15,15 +15,12 @@ type HeaderProps = {
 
 export function Header({ onConnect }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [solid, setSolid] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const header = headerRef.current
     if (!header) return
-
-    const applySolid = (next: boolean) => {
-      header.dataset.solid = next || menuOpen ? 'true' : 'false'
-    }
 
     let lastSolid: boolean | null = null
     let solidAt = 8
@@ -36,9 +33,9 @@ export function Header({ onConnect }: HeaderProps) {
     }
     const update = () => {
       const next = window.scrollY >= solidAt
-      if (next === lastSolid && !menuOpen) return
+      if (next === lastSolid) return
       lastSolid = next
-      applySolid(next)
+      setSolid(next)
     }
     const onResize = () => {
       cacheMetrics()
@@ -56,7 +53,7 @@ export function Header({ onConnect }: HeaderProps) {
       window.removeEventListener('resize', onResize)
       window.removeEventListener('load', onResize)
     }
-  }, [menuOpen])
+  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -76,7 +73,11 @@ export function Header({ onConnect }: HeaderProps) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header" ref={headerRef} data-solid={menuOpen ? 'true' : 'false'}>
+      <header
+        className="site-header"
+        ref={headerRef}
+        data-solid={solid || menuOpen ? 'true' : 'false'}
+      >
         <div className="header-inner">
           <a className="brand" href="#top" aria-label="WASLOST home">
             <Wordmark className="brand-mark" />

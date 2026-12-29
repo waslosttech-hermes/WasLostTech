@@ -56,7 +56,11 @@ function PaperBlocks({ blocks }: { blocks: PaperBlock[] }) {
                           {cell}
                         </th>
                       ) : (
-                        <td className={/\d/.test(cell) ? 'mono' : undefined} key={`${cell}-${cellIndex}`}>
+                        <td
+                          className={/\d/.test(cell) ? 'mono' : undefined}
+                          data-label={block.table.headers[cellIndex]}
+                          key={`${cell}-${cellIndex}`}
+                        >
                           {cell}
                         </td>
                       ),

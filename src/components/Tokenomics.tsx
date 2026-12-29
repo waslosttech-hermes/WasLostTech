@@ -85,9 +85,13 @@ export function Tokenomics() {
                 {supplyAllocation.map((row) => (
                   <tr key={row.allocation}>
                     <th scope="row">{row.allocation}</th>
-                    <td className="mono">{row.share}</td>
-                    <td className="mono">{row.tokens}</td>
-                    <td>{row.terms}</td>
+                    <td className="mono" data-label="Share">
+                      {row.share}
+                    </td>
+                    <td className="mono" data-label="Tokens">
+                      {row.tokens}
+                    </td>
+                    <td data-label="Terms">{row.terms}</td>
                   </tr>
                 ))}
               </tbody>
