@@ -29,9 +29,9 @@ export const properties: Record<PropertyId, Property> = {
     location: 'Nicoya, Costa Rica',
     badge: 'Flagship Sanctuary',
     summary:
-      'The flagship blueprint. The rest of the WASLOST network builds on the WLSN model and framework.',
+      'The first Sanctuary on the curated destination marketplace. The 90-day plan exists to record this class of deed.',
     description:
-      'Off-grid glass sanctuary set on the Rainforest / Pacific Coast. A token launch funds the seed capital and finances the off-grid sanctuary build. Token holders receive dividends from the sanctuary. WLSN: Nicoya is the flagship blueprint—the rest of the WASLOST network builds on the WLSN model and framework.',
+      'Off-grid glass sanctuary set on the Rainforest / Pacific Coast. WLSN: Nicoya is the flagship Sanctuary WasLost is built to discover, book, and hold: a dedicated SPV, a recorded deed, and a live marketplace around one extraordinary place.',
     image: '/images/wlsn-nicoya.webp',
     imageAlt:
       'Rainforest meeting the Pacific Coast from a coastal bluff at WLSN: Nicoya, Costa Rica',
@@ -40,18 +40,17 @@ export const properties: Record<PropertyId, Property> = {
     metrics: [
       { label: 'Role', value: 'Flagship Sanctuary' },
       { label: 'Setting', value: 'Rainforest / Pacific Coast' },
-      { label: 'Funding', value: 'Token Launch → Seed & Build' },
-      { label: 'Returns', value: 'Holder Dividends', accent: true },
-      { label: 'Framework', value: 'WLSN Model' },
+      { label: 'Hold', value: 'SPV per Sanctuary' },
+      { label: 'Path', value: 'Discover · Book · Own', accent: true },
     ],
   },
   manitoulin: {
     id: 'manitoulin',
     name: 'Manitoulin Eco Park',
     location: 'Tehkummah, Ontario, Canada',
-    badge: 'Network Sample — Onboarding Pipeline',
+    badge: 'Verified founder-database sample',
     summary:
-      'A verified network sample from the onboarding pipeline, scaling on the WLSN model and framework.',
+      'A verified sample from the founder database, sitting in the 300-founder onboarding pipeline.',
     description:
       '268 deeded acres in Tehkummah, Ontario, Canada. Canada’s first commercial RASC Dark Sky Preserve, operating since 2021 with two campgrounds, cabins, bunkies, tipis, and astronomy programming.',
     image: '/images/manitoulin-eco-park.webp',
@@ -72,74 +71,177 @@ export const properties: Record<PropertyId, Property> = {
 
 export const propertyList = [properties.nicoya, properties.manitoulin]
 
-export const wlsnLifecycle = [
+export const databaseStats = [
+  { value: '1,000', label: 'off-grid projects catalogued' },
+  { value: '500', label: 'active properties' },
+  { value: '300', label: 'founders ready to raise' },
+  { value: '1', label: 'flagship deed first' },
+] as const
+
+export const flywheel = [
   {
     step: '01',
-    title: 'Token Launch & Seed',
-    body: 'A token launch funds the seed capital for WLSN: Nicoya, the flagship sanctuary.',
+    title: 'Discover',
+    body: 'A curated marketplace for exotic locales: geodesic sanctuaries, jungle retreats, desert compounds, and coastal refuges. Discovery drives traffic and builds the audience.',
   },
   {
     step: '02',
-    title: 'Sanctuary Build',
-    body: 'Seed capital finances the off-grid glass sanctuary on the Rainforest / Pacific Coast.',
+    title: 'Book',
+    body: 'Guests book stays and properties earn income. WasLost captures transaction fees and gathers the demand data that makes each investment case empirical rather than speculative.',
   },
   {
     step: '03',
-    title: 'Holder Dividends',
-    body: 'Token holders receive dividends from the sanctuary.',
-  },
-  {
-    step: '04',
-    title: 'Network Framework',
-    body: 'The rest of the WASLOST network builds on the WLSN model across 300+ onboarding sites.',
+    title: 'Own',
+    body: 'Each Sanctuary is held in a dedicated SPV. $LOST gives holders a share of network income, converting guests into stakeholders and advocates.',
   },
 ] as const
 
-export const howItWorks = [
-  {
-    title: 'Token launch',
-    body: 'A token launch funds the seed capital for WLSN: Nicoya and finances the off-grid sanctuary build.',
-  },
-  {
-    title: 'Sanctuary build',
-    body: 'WLSN: Nicoya rises as an off-grid glass sanctuary on the Rainforest / Pacific Coast—the flagship blueprint.',
-  },
-  {
-    title: 'Holder dividends',
-    body: 'Token holders receive dividends from the sanctuary.',
-  },
-  {
-    title: 'Network onboarding',
-    body: '300+ off-grid sites onboard to the WASLOST network, scaling on the WLSN model and framework.',
-  },
-] as const
-
-export const whitePaper = {
-  title: 'The destination layer for real\u2011world assets',
-  problem:
-    'Sanctuaries and off-grid retreats that restore people are too expensive to own and too fragmented to find. Hundreds sit half-built, dreaming of capital and skills.',
-  bridge:
-    'WLSN: Nicoya is the flagship blueprint. A token launch funds the seed capital and finances the off-grid sanctuary build. Token holders receive dividends from the sanctuary. The rest of the WASLOST network builds on the WLSN model and framework.',
-  economics: [
-    { label: 'Flagship', value: 'WLSN: Nicoya, Costa Rica' },
-    { label: 'Setting', value: 'Rainforest / Pacific Coast' },
-    { label: 'Funding', value: 'Token Launch → Seed & Build' },
-    { label: 'Returns', value: 'Holder Dividends' },
-    { label: 'Network', value: '300+ sites onboarding' },
-  ],
-  framework: [
-    'WLSN: Nicoya is the flagship sanctuary and the blueprint for the network.',
-    'A token launch funds seed capital and finances the off-grid sanctuary build.',
-    'Token holders receive dividends from the sanctuary.',
-    '300+ off-grid sites are onboarding to the WASLOST network on the WLSN model and framework.',
-  ],
+export const tokenSupply = {
+  total: '1,000,000,000 $LOST',
+  seedShare: '10%',
+  seedTokens: '100,000,000 $LOST',
+  seedPrice: '$0.001',
+  seedRaise: '$100,000',
+  fdv: '$1,000,000',
 } as const
 
+export const incomeSplit = [
+  {
+    share: '40%',
+    title: 'Holder Dividends',
+    body: 'Paid pro rata to staked $LOST, with higher weight for longer lock.',
+  },
+  {
+    share: '30%',
+    title: 'Property & Treasury Fund',
+    body: 'Acquires and improves the next Sanctuaries.',
+  },
+  {
+    share: '20%',
+    title: 'Buyback & Recycle',
+    body: 'Open-market buybacks routed to the Ecosystem Pool.',
+  },
+  {
+    share: '10%',
+    title: 'Platform Operations',
+    body: 'Product, team, and infrastructure.',
+  },
+] as const
+
+export const stakeTiers = [
+  {
+    name: 'Wanderer',
+    stake: 'Entry',
+    benefits: 'Dividend share, booking discount',
+  },
+  {
+    name: 'Resident',
+    stake: 'Mid',
+    benefits: 'Dividend share, annual Stay Credits, priority booking',
+  },
+  {
+    name: 'Owner',
+    stake: 'Top',
+    benefits:
+      'Boosted dividend weight, expanded Stay Credits, first access to new Sanctuaries, governance voice',
+  },
+] as const
+
+export const supplyAllocation = [
+  {
+    allocation: 'Seed Token Launch',
+    share: '10%',
+    tokens: '100,000,000',
+    terms: 'Sold at $0.001 to raise $100,000',
+  },
+  {
+    allocation: 'Liquidity & Public Launch',
+    share: '10%',
+    tokens: '100,000,000',
+    terms: 'Paired liquidity and public distribution',
+  },
+  {
+    allocation: 'Property & Treasury Reserve',
+    share: '25%',
+    tokens: '250,000,000',
+    terms: 'Funds property acquisition; released by milestone',
+  },
+  {
+    allocation: 'Ecosystem & Community',
+    share: '20%',
+    tokens: '200,000,000',
+    terms: 'Guest rewards, founder onboarding, grants, partnerships',
+  },
+  {
+    allocation: 'Team',
+    share: '20%',
+    tokens: '200,000,000',
+    terms: '4-year vesting, 12-month cliff',
+  },
+  {
+    allocation: 'Advisors',
+    share: '5%',
+    tokens: '50,000,000',
+    terms: '2-year vesting',
+  },
+  {
+    allocation: 'Operating Reserve',
+    share: '10%',
+    tokens: '100,000,000',
+    terms: 'Platform operations; locked 12 months',
+  },
+] as const
+
+export const seedPlan = [
+  {
+    window: 'Days 1–30',
+    title: 'Lock the Target',
+    items: [
+      'Score top 10–15 properties from the database against acquisition criteria',
+      'Site visits and physical due diligence on top 3 candidates',
+      'Execute LOI or purchase option with 60–90 day contingency window',
+      'Begin SPV structuring in parallel',
+    ],
+    deliverable: 'Flagship property under contract, SPV in progress.',
+  },
+  {
+    window: 'Days 31–60',
+    title: 'Prove the Dirt',
+    items: [
+      'Full due diligence: title, survey, perc, zoning, access, back-tax check',
+      'SPV formed; token economy and launch plan finalized',
+      'Marketplace MVP live with first listings and user signups',
+      'Banking and treasury accounts opened',
+    ],
+    deliverable: 'Diligence cleared, SPV formed, marketplace live.',
+  },
+  {
+    window: 'Days 61–90',
+    title: 'Close and Launch',
+    items: [
+      'Exercise option; close property into SPV; record deed',
+      'Deploy $LOST token, staking, and dividend contracts; complete the seed token launch',
+      'Open Stay Credits and holder tiers',
+      'Build the holder base from marketplace signups and community channels',
+    ],
+    deliverable: 'Deed recorded in SPV, $LOST live, dividend and Stay Credit system running.',
+  },
+] as const
+
+export const seedUseOfFunds = [
+  { label: 'Entity & Closing', amount: '$35,000' },
+  { label: 'Property Securing', amount: '$30,000' },
+  { label: 'Marketplace MVP', amount: '$20,000' },
+  { label: 'Token Infrastructure', amount: '$10,000' },
+  { label: 'Community Growth', amount: '$5,000' },
+] as const
+
 export const ownerCategories = [
-  'Off-Grid Cabin',
-  'Glass Sanctuary',
+  'Geodesic Sanctuary',
+  'Jungle Retreat',
+  'Desert Compound',
+  'Coastal Refuge',
   'Dark Sky / Eco Park',
-  'Eco Village / Farm',
 ] as const
 
 export function formatUsd(value: number, digits = 0) {

@@ -23,7 +23,10 @@ export function ConnectModal({ open, onClose }: ConnectModalProps) {
 
   return (
     <Modal open={open} title="Connect" onClose={handleClose}>
-      <p className="prose">Select a connection. This is a preview of the flow.</p>
+      <p className="prose">
+        Select a connection. This is a preview of the flow. WasLost is pre-launch, and no account
+        or wallet session is created.
+      </p>
       <div className="connect-options" style={{ marginTop: '1.1rem' }}>
         {methods.map((method) => (
           <button

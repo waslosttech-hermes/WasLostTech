@@ -4,7 +4,8 @@ import { Wordmark } from './Wordmark'
 const links = [
   { href: '#properties', label: 'Properties' },
   { href: '#how-it-works', label: 'How It Works' },
-  { href: '#owners', label: 'For Owners' },
+  { href: '#lost', label: '$LOST' },
+  { href: '#owners', label: 'Owners' },
   { href: '#white-paper', label: 'White Paper' },
 ]
 
@@ -28,9 +29,9 @@ export function Header({ onConnect }: HeaderProps) {
     let solidAt = 8
     const cacheMetrics = () => {
       const headerHeight = header.offsetHeight || 72
-      const properties = document.getElementById('properties')
-      solidAt = properties
-        ? properties.getBoundingClientRect().top + window.scrollY - headerHeight - 16
+      const gap = document.getElementById('gap')
+      solidAt = gap
+        ? gap.getBoundingClientRect().top + window.scrollY - headerHeight - 16
         : 8
     }
     const update = () => {
@@ -79,7 +80,7 @@ export function Header({ onConnect }: HeaderProps) {
         <div className="header-inner">
           <a className="brand" href="#top" aria-label="WASLOST home">
             <Wordmark className="brand-mark" />
-            <span className="brand-meta">Real-world assets</span>
+            <span className="brand-meta">Tokenized Paradise</span>
           </a>
 
           <nav className="nav" aria-label="Primary">

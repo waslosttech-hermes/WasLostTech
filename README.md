@@ -2,7 +2,7 @@
 
 Live site: [https://waslost.tech/](https://waslost.tech/)
 
-Production landing page for WASLOST, the destination layer for real-world assets. The site presents the WLSN flagship, a verified network sample, and the 300+ site onboarding pipeline while keeping the approved hero opening, wordmark, and scroll-scrubbed fly-through.
+Production landing page for WASLOST, Tokenized Paradise: the destination layer for real-world assets. Copy, figures, and tokenomics follow WasLost White Paper v1.0 (November 2026). The approved hero opening, wordmark, and scroll-scrubbed fly-through stay in place, along with the verified WLSN: Nicoya and Manitoulin Eco Park listings.
 
 ## Stack
 
@@ -28,22 +28,27 @@ Pushes to `main` build the site and deploy it to [https://waslost.tech/](https:/
 
 ## Page structure
 
-- Header with the WASLOST wordmark, section links, and Connect
+- Header with the WASLOST wordmark, five section links, and Connect
 - Scroll-scrubbed sanctuary fly-through hero with a four-beat native scroll sequence
-- Properties: WLSN: Nicoya, Costa Rica as the flagship, Manitoulin Eco Park as a network sample, and the 300+ onboarding-sites callout
-- WLSN Model and Network Architecture, covering token launch, sanctuary build, holder dividends, and network replication
-- How WASLOST works
-- For property owners, with a local inquiry draft
+- The gap: real estate under 2% of on-chain RWA value, plus the 1,000 / 500 / 300 / 1 database strip
+- Properties: WLSN: Nicoya, Costa Rica as the flagship Sanctuary, Manitoulin Eco Park as a verified founder-database sample, and the 300-founder onboarding pipeline
+- How it works: Discover · Book · Own
+- $LOST tokenomics: fixed supply, quarterly income split, Stay Credit tiers, and allocation
+- 90-day plan and $100,000 seed use of funds
+- List Your Space, with a local inquiry draft
+- Waitlist / early access, with privacy consent and local-preview feedback
 - White Paper v1.0, plus a full reader modal
-- Footer
+- Footer with pre-launch risk and disclosure
 
 ## Notes on figures and preview states
 
-The page uses only verified listing facts. It does not publish token supply, raise targets, dividend percentages, coordinates, or invented timelines.
+Figures on the page come from White Paper v1.0 or from the verified listings: WLSN: Nicoya (Rainforest / Pacific Coast flagship Sanctuary) and Manitoulin Eco Park (268 deeded acres, Canada’s first commercial RASC Dark Sky Preserve). The page does not invent yields, coordinates, or additional raise math.
 
-The owner inquiry form validates locally and then shows a draft summary. Backend submission is not wired, and the page says so.
+The owner inquiry form and waitlist validate locally and then show a draft summary. Backend submission is not wired, and the page says so.
 
 Connect offers Passkey / Email and Web3 Wallet as preview options. Choosing one does not start a live session.
+
+WasLost is pre-launch. The footer states that the site is not an offer or solicitation to buy any token or security.
 
 ## Hero frame sequence
 
@@ -65,4 +70,4 @@ If you change the frame count, update `HERO_FRAME_COUNT` in `src/heroFrames.ts` 
 
 ## Source material
 
-WLSN: Nicoya copy and photography come from the owner brief and the uploaded Costa Rica coastal bluff photo. Manitoulin Eco Park details are the verified Tier 1 listing: 268 deeded acres, Canada’s first commercial RASC Dark Sky Preserve, operating since 2021 with two campgrounds, cabins, bunkies, tipis, and astronomy programming. The Manitoulin card uses a licensed dark-sky forest visual, not a photograph of the park itself. No token supply, raise target, dividend percentage, coordinates, or timeline figures were added.
+White Paper v1.0, *Tokenized Paradise: The Destination Layer for Real-World Assets* (November 2026), is the narrative source. WLSN: Nicoya photography is the uploaded Costa Rica coastal bluff photo. Manitoulin Eco Park details are the verified listing: 268 deeded acres, Canada’s first commercial RASC Dark Sky Preserve, operating since 2021 with two campgrounds, cabins, bunkies, tipis, and astronomy programming. The Manitoulin card uses a licensed dark-sky forest visual, not a photograph of the park itself.

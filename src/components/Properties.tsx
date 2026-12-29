@@ -20,14 +20,13 @@ export function Properties({ activeId, onSelect }: PropertiesProps) {
     <section className="section" id="properties" aria-labelledby="properties-title">
       <div className="wrap">
         <div className="properties-intro">
-          <p className="section-kicker">Sanctuaries</p>
           <h2 className="section-title" id="properties-title">
-            Flagship, then the network
+            Curated destination marketplace
           </h2>
           <p className="prose">
-            WLSN: Nicoya is the flagship sanctuary. A token launch funds the seed capital and
-            finances the off-grid glass sanctuary build. Token holders receive dividends from the
-            sanctuary. The rest of the WASLOST network builds on the WLSN model and framework.
+            Travelers find exotic locales here first. WLSN: Nicoya is the flagship Sanctuary on the
+            Rainforest / Pacific Coast. Manitoulin Eco Park is a verified sample from the founder
+            database. Behind both sits the onboarding pipeline: 300 founders ready to raise.
           </p>
           <div className="switcher" role="group" aria-label="Switch featured sanctuary">
             {propertyList.map((property) => (
@@ -64,7 +63,7 @@ export function Properties({ activeId, onSelect }: PropertiesProps) {
               />
             </div>
             <div className="property-copy">
-              <p className="section-kicker">{property.badge}</p>
+              <p className="property-badge">{property.badge}</p>
               <h3>{property.name}</h3>
               {property.name.includes(property.location) ? null : (
                 <p className="mono muted">{property.location}</p>
@@ -98,33 +97,15 @@ export function Properties({ activeId, onSelect }: PropertiesProps) {
         ))}
 
         <div className="network-callout">
-          <p className="section-kicker">Onboarding network</p>
-          <h3>300+ off-grid sites are onboarding to the WASLOST network</h3>
+          <h3>300 founders ready to raise</h3>
           <p className="prose">
-            The network scales on the WLSN model and framework. Landowners who want to list their
-            space can join the onboarding pipeline.
+            The catalogue holds 1,000 off-grid projects and 500 active properties. 300 founders
+            have expressed the need to raise capital and intend to do so through the platform.
+            Landowners can list a space and join that onboarding class.
           </p>
           <a className="btn btn-secondary" href="#owners">
             List Your Space
           </a>
-        </div>
-
-        <div className="structure-band">
-          <div>
-            <h3>WLSN Framework</h3>
-            <p className="prose">
-              A token launch funds the seed capital and finances the off-grid sanctuary build.
-              Token holders receive dividends from the sanctuary. WLSN: Nicoya is the flagship
-              blueprint.
-            </p>
-          </div>
-          <div>
-            <h3>Network replication</h3>
-            <p className="prose">
-              The rest of the WASLOST network builds on the WLSN model and framework, with 300+
-              off-grid sites onboarding.
-            </p>
-          </div>
         </div>
       </div>
     </section>

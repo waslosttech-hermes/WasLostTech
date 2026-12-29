@@ -498,36 +498,36 @@ export function Hero() {
         </div>
 
         <div className="hero-approach" ref={approachRef}>
-          <p className="hero-callout-title">{flagship.name}</p>
-          <p className="mono">Rainforest / Pacific Coast</p>
+          <p className="hero-callout-title">Tokenized Paradise</p>
+          <p className="mono">{flagship.name}</p>
           <p className="hero-callout-copy">
-            Off-grid glass sanctuary. The flagship blueprint for the WASLOST network.
+            Find exotic locales. Book them. Hold a piece of them.
           </p>
         </div>
 
         <div className="hero-figures" ref={figuresRef}>
-          <p className="hero-callout-title">WLSN token model</p>
+          <p className="hero-callout-title">$LOST</p>
           <dl className="hero-figure-grid">
             <div>
-              <dt className="sr-only">Funding</dt>
-              <dd className="mono">Token Launch → Seed & Build</dd>
+              <dt className="sr-only">Discover</dt>
+              <dd className="mono">Discover</dd>
             </div>
             <div>
-              <dt className="sr-only">Returns</dt>
-              <dd className="mono">Holder Dividends</dd>
+              <dt className="sr-only">Book</dt>
+              <dd className="mono">Book</dd>
             </div>
             <div>
-              <dt className="sr-only">Framework</dt>
-              <dd className="mono">WLSN Model</dd>
+              <dt className="sr-only">Own</dt>
+              <dd className="mono">Own</dd>
             </div>
           </dl>
         </div>
 
         <div className="hero-arrival" ref={arrivalRef}>
-          <p className="hero-arrival-title">Your sanctuary awaits</p>
-          <p>WLSN: Nicoya, Costa Rica. Token holders receive dividends from the sanctuary.</p>
+          <p className="hero-arrival-title">Discover · Book · Own</p>
+          <p>Tokenized Paradise. The destination layer for real-world assets.</p>
           <a className="btn btn-primary" href="#properties">
-            Explore sanctuaries
+            Explore Spaces
           </a>
         </div>
 
