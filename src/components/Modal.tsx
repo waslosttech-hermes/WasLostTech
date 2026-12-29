@@ -83,7 +83,7 @@ export function Modal({ open, title, onClose, children, wide = false }: ModalPro
       <div className="modal-backdrop" onClick={onClose} />
       <div
         ref={panelRef}
-        className={`modal-panel${wide ? ' wide' : ''}`}
+        className={`modal-panel${wide ? ' wide paper-modal' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

@@ -64,17 +64,17 @@ export function Owners() {
     <section className="section" id="owners" aria-labelledby="owners-title">
       <div className="wrap owners-layout">
         <div>
-          <p className="section-kicker">For property owners</p>
           <h2 className="section-title" id="owners-title">
-            Fund your property
+            List Your Space
           </h2>
           <p className="prose" style={{ marginTop: '1.1rem' }}>
-            300+ off-grid sites are onboarding to the WASLOST network. Landowners can list a space
-            and scale on the WLSN model and framework, with WLSN: Nicoya as the flagship blueprint.
+            300 founders have expressed the need to raise capital and intend to do so through
+            WasLost. If you operate a geodesic sanctuary, jungle retreat, desert compound, coastal
+            refuge, or dark-sky park, this is the onboarding class.
           </p>
           <p className="prose" style={{ marginTop: '1rem' }}>
-            A token launch funds seed capital and the sanctuary build. Token holders receive
-            dividends from the sanctuary.
+            Listing puts the property on the curated marketplace. Booking generates revenue and
+            demand data. Ownership, when a Sanctuary is ready, sits in a dedicated SPV.
           </p>
         </div>
 
@@ -120,7 +120,7 @@ export function Owners() {
                 name="name"
                 value={draft.name}
                 onChange={(event) => update('name', event.target.value)}
-                placeholder="Pachamama Way Retreat, NSW"
+                placeholder="Sanctuary or retreat name"
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'owner-name-error' : undefined}
               />
