@@ -21,7 +21,7 @@ export function Properties({ activeId, onSelect }: PropertiesProps) {
       <div className="wrap">
         <div className="properties-intro">
           <h2 className="section-title" id="properties-title">
-            Curated destination marketplace
+            WasLost Sovereignty Network
           </h2>
           <p className="prose">
             Travelers find exotic locales here first. WLSN: Nicoya is the flagship Sanctuary on the
@@ -104,7 +104,7 @@ export function Properties({ activeId, onSelect }: PropertiesProps) {
             Landowners can list a space and join that onboarding class.
           </p>
           <a className="btn btn-secondary" href="#owners">
-            List Your Space
+            Get Found
           </a>
         </div>
       </div>

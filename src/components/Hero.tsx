@@ -489,10 +489,10 @@ export function Hero() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#properties">
-              Explore Spaces
+              Find Yourself
             </a>
             <a className="btn btn-secondary" href="#owners">
-              List Your Space
+              Get Found
             </a>
           </div>
         </div>
@@ -527,7 +527,7 @@ export function Hero() {
           <p className="hero-arrival-title">Discover · Book · Own</p>
           <p>Tokenized Paradise. The destination layer for real-world assets.</p>
           <a className="btn btn-primary" href="#properties">
-            Explore Spaces
+            Find Yourself
           </a>
         </div>
 
