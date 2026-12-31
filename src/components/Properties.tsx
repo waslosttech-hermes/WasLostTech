@@ -1,20 +1,10 @@
-import { propertyList, type PropertyId } from '../data'
+import { useState } from 'react'
+import { listings, type DetailView, type Listing } from '../listings'
+import { DetailDrawer } from './DetailDrawer'
+import { PropertyFounderCard } from './PropertyFounderCard'
 
-type PropertiesProps = {
-  activeId: PropertyId
-  onSelect: (id: PropertyId) => void
-}
-
-export function Properties({ activeId, onSelect }: PropertiesProps) {
-  function selectProperty(id: PropertyId) {
-    onSelect(id)
-    document.getElementById(`property-${id}`)?.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'auto'
-        : 'smooth',
-      block: 'start',
-    })
-  }
+export function Properties() {
+  const [preview, setPreview] = useState<{ listing: Listing; view: DetailView } | null>(null)
 
   return (
     <section className="section" id="properties" aria-labelledby="properties-title">
@@ -28,73 +18,17 @@ export function Properties({ activeId, onSelect }: PropertiesProps) {
             Rainforest / Pacific Coast. Manitoulin Eco Park is a verified sample from the founder
             database. Behind both sits the onboarding pipeline: 300 founders ready to raise.
           </p>
-          <div className="switcher" role="group" aria-label="Switch featured sanctuary">
-            {propertyList.map((property) => (
-              <button
-                key={property.id}
-                type="button"
-                className="property-switch"
-                aria-pressed={activeId === property.id}
-                onClick={() => selectProperty(property.id)}
-              >
-                {property.name}
-              </button>
-            ))}
-          </div>
         </div>
 
-        {propertyList.map((property, index) => (
-          <article
-            key={property.id}
-            id={`property-${property.id}`}
-            className={`property-feature${index === 1 ? ' reverse' : ''}${
-              activeId === property.id ? ' is-active' : ''
-            }`}
-            style={{ marginTop: index === 0 ? 0 : '4.5rem' }}
-          >
-            <div className="property-photo">
-              <img
-                src={property.image}
-                alt={property.imageAlt}
-                width={property.imageWidth}
-                height={property.imageHeight}
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
-            </div>
-            <div className="property-copy">
-              <p className="property-badge">{property.badge}</p>
-              <h3>{property.name}</h3>
-              {property.name.includes(property.location) ? null : (
-                <p className="mono muted">{property.location}</p>
-              )}
-              <p className="prose">{property.description}</p>
-              <div className="metric-row">
-                {property.metrics.map((metric) => (
-                  <div key={metric.label}>
-                    <div className="stat-label">{metric.label}</div>
-                    <div className={`stat-value${metric.accent ? ' accent' : ''}`}>
-                      {metric.value}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className="muted">{property.summary}</p>
-              {property.href ? (
-                <p>
-                  <a
-                    className="text-link property-link"
-                    href={property.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {property.hrefLabel}
-                  </a>
-                </p>
-              ) : null}
-            </div>
-          </article>
-        ))}
+        <div className="founder-card-grid">
+          {listings.map((listing) => (
+            <PropertyFounderCard
+              key={listing.slug}
+              listing={listing}
+              onOpenView={(nextListing, view) => setPreview({ listing: nextListing, view })}
+            />
+          ))}
+        </div>
 
         <div className="network-callout">
           <h3>300 founders ready to raise</h3>
@@ -108,6 +42,12 @@ export function Properties({ activeId, onSelect }: PropertiesProps) {
           </a>
         </div>
       </div>
+      <DetailDrawer
+        key={preview ? `${preview.listing.slug}-${preview.view}` : 'closed'}
+        listing={preview?.listing ?? null}
+        view={preview?.view ?? null}
+        onClose={() => setPreview(null)}
+      />
     </section>
   )
 }

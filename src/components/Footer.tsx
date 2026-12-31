@@ -19,18 +19,19 @@ export function Footer({ onOpenPaper }: FooterProps) {
             </p>
           </div>
           <nav className="footer-nav" aria-label="Footer">
-            <a href="#properties">Properties</a>
-            <a href="#how-it-works">How It Works</a>
-            <a href="#lost">$LOST</a>
-            <a href="#owners">List Your Space</a>
+            <a href="/#properties">Properties</a>
+            <a href="/feed">Network</a>
+            <a href="/#how-it-works">How It Works</a>
+            <a href="/#lost">$LOST</a>
+            <a href="/#owners">List Your Space</a>
           </nav>
           <div className="footer-nav">
-            <a href="#white-paper">White Paper v1.0</a>
+            <a href="/#white-paper">White Paper v1.0</a>
             <button type="button" onClick={onOpenPaper}>
               Open White Paper reader
             </button>
-            <a href="#waitlist">Early access</a>
-            <a href="#plan">90-day plan</a>
+            <a href="/#waitlist">Early access</a>
+            <a href="/#plan">90-day plan</a>
           </div>
         </div>
 
