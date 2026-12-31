@@ -43,6 +43,7 @@ export function Properties() {
         </div>
       </div>
       <DetailDrawer
+        key={preview ? `${preview.listing.slug}-${preview.view}` : 'closed'}
         listing={preview?.listing ?? null}
         view={preview?.view ?? null}
         onClose={() => setPreview(null)}

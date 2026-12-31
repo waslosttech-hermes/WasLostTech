@@ -1,9 +1,16 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
-import { propertyPath, type DetailView, type Listing } from '../listings'
+import { detailViews, propertyPath, type DetailView, type Listing } from '../listings'
 import { RaisePanel } from './RaisePanel'
+
+const tabLabels: Record<DetailView, string> = {
+  mission: 'Mission Statement',
+  thesis: 'Thesis',
+  community: 'Community',
+  raise: 'Raise',
+}
 
 type DetailDrawerProps = {
   listing: Listing | null
@@ -15,8 +22,10 @@ export function DetailDrawer({ listing, view, onClose }: DetailDrawerProps) {
   const titleId = useId()
   const closeRef = useRef<HTMLButtonElement>(null)
   const reduced = usePrefersReducedMotion()
-  const open = Boolean(listing && view)
-  const content = listing && view ? listing.views[view] : null
+  const [tabOverride, setTabOverride] = useState<DetailView | null>(null)
+  const currentView = tabOverride ?? view
+  const open = Boolean(listing && currentView)
+  const content = listing && currentView ? listing.views[currentView] : null
 
   useEffect(() => {
     if (!open) return
@@ -35,7 +44,7 @@ export function DetailDrawer({ listing, view, onClose }: DetailDrawerProps) {
 
   return (
     <AnimatePresence>
-      {open && listing && view && content ? (
+      {open && listing && currentView && content ? (
         <motion.div
           className="drawer-root"
           initial={reduced ? false : { opacity: 0 }}
@@ -58,8 +67,10 @@ export function DetailDrawer({ listing, view, onClose }: DetailDrawerProps) {
                 <p className="mono muted">
                   {listing.unitCode} · {listing.labCode}
                 </p>
-                <h2 id={titleId}>{content.title}</h2>
-                <p className="property-badge">{listing.listingName}</p>
+                <h2 id={titleId}>
+                  {listing.shortName}
+                  {listing.founder ? ` — ${listing.founder.name}` : ''}
+                </h2>
               </div>
               <button ref={closeRef} type="button" className="icon-btn" onClick={onClose} aria-label="Close dialog">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -67,13 +78,29 @@ export function DetailDrawer({ listing, view, onClose }: DetailDrawerProps) {
                 </svg>
               </button>
             </div>
+            <div className="detail-tabs" role="tablist" aria-label="Listing views">
+              {detailViews.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  role="tab"
+                  className={`detail-tab${item === currentView ? ' is-active' : ''}`}
+                  aria-selected={item === currentView}
+                  onClick={() => setTabOverride(item)}
+                >
+                  {tabLabels[item]}
+                </button>
+              ))}
+            </div>
+            <p className="mono muted">{listing.labCode}</p>
+            <h3 className="drawer-view-title">{content.title}</h3>
             <p className="prose">{content.lead}</p>
             {content.body.map((paragraph) => (
               <p className="prose" key={paragraph}>
                 {paragraph}
               </p>
             ))}
-            {view === 'raise' ? (
+            {currentView === 'raise' ? (
               <RaisePanel listing={listing} />
             ) : (
               <>
@@ -92,8 +119,8 @@ export function DetailDrawer({ listing, view, onClose }: DetailDrawerProps) {
                 </dl>
               </>
             )}
-            <Link className="btn btn-secondary" to={propertyPath(listing.slug, view)} onClick={onClose}>
-              Open full {content.kicker} page
+            <Link className="btn btn-secondary" to={propertyPath(listing.slug, currentView)} onClick={onClose}>
+              Open full {tabLabels[currentView]} page
             </Link>
           </motion.aside>
         </motion.div>

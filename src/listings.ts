@@ -8,7 +8,9 @@ export const detailViews: DetailView[] = ['mission', 'thesis', 'community', 'rai
 export type FounderProfile = {
   name: string
   role: string
+  handle: string
   initials: string
+  verified: boolean
   portrait?: string
 }
 
@@ -31,9 +33,13 @@ export type Listing = {
   listingName: string
   shortName: string
   location: string
+  setting: string
   badge: string
   sample: boolean
   live: boolean
+  unitId: number
+  pipeline: number
+  spvStatus: string
   unitCode: string
   labCode: string
   image: string
@@ -60,9 +66,13 @@ export const listings: Listing[] = [
     listingName: 'WLSN: NICOYA, CR',
     shortName: 'WLSN: Nicoya',
     location: 'Nicoya Peninsula, Costa Rica',
+    setting: 'Rainforest / Pacific Coast',
     badge: 'Flagship Sanctuary',
     sample: false,
     live: true,
+    unitId: 1,
+    pipeline: 300,
+    spvStatus: 'Pre-launch',
     unitCode: 'UNIT EXIT',
     labCode: 'SANCTUARY LAB 01',
     image: '/images/wlsn-nicoya.webp',
@@ -72,12 +82,14 @@ export const listings: Listing[] = [
     imageHeight: 1080,
     founder: {
       name: 'M. Robinson',
-      role: 'Flagship founder',
+      role: 'Founder • WLSN',
+      handle: '@mrobinson_wlsn',
       initials: 'MR',
-      // Drop the uploaded portrait at public/images/founders/m-robinson.jpg to replace the fallback.
+      verified: true,
+      portrait: '/images/founders/m-robinson.jpg',
     },
     summary:
-      'The first Sanctuary on the curated destination marketplace. The 90-day plan exists to record this class of deed.',
+      'Off-grid glass sanctuary built to discover, book, and hold: a dedicated SPV, a recorded deed, and a live marketplace around one extraordinary place.',
     views: {
       mission: {
         kicker: 'Mission',
@@ -161,11 +173,15 @@ export const listings: Listing[] = [
     listingName: 'Manitoulin Eco Park',
     shortName: 'Manitoulin Eco Park',
     location: 'Tehkummah, Ontario, Canada',
+    setting: 'Dark Sky / Eco Park',
     badge: 'Network sample',
     sample: true,
     live: false,
+    unitId: 2,
+    pipeline: 300,
+    spvStatus: 'Pre-launch',
     unitCode: 'UNIT EXIT',
-    labCode: 'SANCTUARY LAB 01',
+    labCode: 'SANCTUARY LAB 02',
     image: '/images/manitoulin-eco-park.webp',
     imageAlt:
       'Star-filled night sky over a northern forest campground, representing a dark-sky eco-park',

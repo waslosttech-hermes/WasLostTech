@@ -36,7 +36,7 @@ export function PropertyDetailPage() {
             className={`detail-tab${item === view ? ' is-active' : ''}`}
             aria-current={item === view ? 'page' : undefined}
           >
-            {listing.views[item].kicker}
+            {item === 'mission' ? 'Mission Statement' : listing.views[item].kicker}
           </Link>
         ))}
       </nav>
