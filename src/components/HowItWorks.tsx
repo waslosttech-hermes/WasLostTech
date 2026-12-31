@@ -5,12 +5,13 @@ export function HowItWorks() {
     <section className="section" id="how-it-works" aria-labelledby="how-title">
       <div className="wrap">
         <h2 className="section-title" id="how-title">
-          Discover · Book · Own
+          Ways to take part
         </h2>
         <p className="prose" style={{ marginTop: '1.1rem' }}>
-          WasLost operates in three integrated layers. Discovery attracts travelers. Booking
-          generates revenue and demand data. Ownership converts guests into stakeholders. The
-          flywheel turns.
+          There is more than one way in. Spend time at a node. Invest once that is legally
+          available. Promote or clip a place. Or use shared physical and digital resources. One
+          network token is meant to open access across nodes, and each node decides what holders
+          receive there. Value created at one node is partly redistributed to help seed new nodes.
         </p>
 
         <ol className="flywheel">

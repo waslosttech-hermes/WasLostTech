@@ -33,7 +33,7 @@ import {
   type SkillStream,
   type StewardStream,
 } from '../lib/demoNetwork'
-import { listings, type DetailView, type Listing, type PropertySlug } from '../listings'
+import { listingLabel, listings, type DetailView, type Listing, type PropertySlug } from '../listings'
 
 type FeedTab = 'feed' | 'streams' | 'bounties' | 'ledger'
 
@@ -266,7 +266,9 @@ export function FeedPage() {
                 >
                   <strong>{listing.shortName}</strong>
                   <span className="muted">
-                    {listing.founder ? `${listing.founder.name} • Founder` : 'Network sample'}
+                    {listing.founder
+                      ? `${listing.founder.name} • ${listing.slug === '5d-earth-madeira' ? 'Partner Node' : 'Founder'}`
+                      : 'Network sample'}
                   </span>
                 </button>
               ))}
@@ -366,6 +368,25 @@ export function FeedPage() {
                       onClick={() => setChannel(item.id)}
                     >
                       # {item.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="mobile-sanctuaries" aria-label="Sanctuary communities">
+                  <button
+                    type="button"
+                    className={`sanctuary-btn${sanctuary === 'all' ? ' is-active' : ''}`}
+                    onClick={() => setSanctuary('all')}
+                  >
+                    All listings
+                  </button>
+                  {listings.map((listing) => (
+                    <button
+                      key={listing.slug}
+                      type="button"
+                      className={`sanctuary-btn${sanctuary === listing.slug ? ' is-active' : ''}`}
+                      onClick={() => setSanctuary(listing.slug)}
+                    >
+                      {listing.shortName}
                     </button>
                   ))}
                 </div>
@@ -590,7 +611,7 @@ export function FeedPage() {
               </button>
             </div>
             <div className="studio-source">
-              <p className="mono muted">SOURCE // {activeStream.propertySlug === 'wlsn-nicoya' ? 'WLSN: Nicoya' : 'Manitoulin Eco Park'}</p>
+              <p className="mono muted">SOURCE // {listingLabel(activeStream.propertySlug)}</p>
               <p className="mono">
                 {formatClock(trimStart)} – {formatClock(trimEnd)} ({clipWindow}s)
               </p>

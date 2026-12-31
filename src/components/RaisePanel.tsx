@@ -6,13 +6,39 @@ type RaisePanelProps = {
 }
 
 export function RaisePanel({ listing }: RaisePanelProps) {
+  if (listing.raiseKind === 'introduction') {
+    return (
+      <div className="raise-panel">
+        <p className="property-badge">Not open</p>
+        <p className="prose">
+          Not open. Private bridge by introduction only; no public offering.
+        </p>
+        <p className="raise-status mono">Status: introduction only · no amounts published</p>
+        <p className="prose">
+          This view is not an offer or solicitation to buy any token, security, or interest in the
+          land.
+        </p>
+        <aside className="risk-disclosure" aria-labelledby={`raise-risk-${listing.slug}`}>
+          <h2 id={`raise-risk-${listing.slug}`}>Pre-Launch Risk & Disclosure</h2>
+          <p>
+            WasLost is pre-launch. This site is not an offer or solicitation to buy any token or
+            security. Token prices are volatile. Dividends depend on network income and are not
+            guaranteed.
+          </p>
+        </aside>
+        <a className="btn btn-primary raise-cta" href="/#waitlist">
+          Request an introduction
+        </a>
+      </div>
+    )
+  }
+
   return (
     <div className="raise-panel">
       <p className="property-badge">Pre-launch / waitlist</p>
       <p className="prose">
-        {listing.sample
-          ? 'This listing is a network sample. The figures below are the White Paper seed terms for WasLost, not a property-level raise.'
-          : 'The seed round is the token launch. No committed amount or progress figure is published while WasLost is pre-launch.'}
+        The seed round is the token launch. No committed amount or progress figure is published
+        while WasLost is pre-launch.
       </p>
       <dl className="token-launch raise-metrics">
         <div>

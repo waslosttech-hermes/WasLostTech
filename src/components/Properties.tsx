@@ -14,9 +14,11 @@ export function Properties() {
             WasLost Sovereignty Network
           </h2>
           <p className="prose">
-            Travelers find exotic locales here first. WLSN: Nicoya is the flagship Sanctuary on the
-            Rainforest / Pacific Coast. Manitoulin Eco Park is a verified sample from the founder
-            database. Behind both sits the onboarding pipeline: 300 founders ready to raise.
+            WasLost is a network of intentional places. Each property is its own node, with its own
+            offers, character, history, and participation terms, under shared goals, rules, ethics,
+            and standards. WLSN: NICOYA, CR is the flagship Sanctuary. 5D Earth: Madeira is Partner
+            Node for the 5D Earth Infolife Care Wellness Center, reserved and in due diligence.
+            Community is the layer that connects these places, holders, and people.
           </p>
         </div>
 

@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { detailViews, propertyPath, type DetailView, type Listing } from '../listings'
+import { CommunityChannelNote, ImageCreditLine, ReservedCentresStrip } from './ListingNotes'
 import { RaisePanel } from './RaisePanel'
 
 const tabLabels: Record<DetailView, string> = {
@@ -100,6 +101,13 @@ export function DetailDrawer({ listing, view, onClose }: DetailDrawerProps) {
                 {paragraph}
               </p>
             ))}
+            <ImageCreditLine listing={listing} />
+            {currentView === 'community' ? (
+              <>
+                <ReservedCentresStrip listing={listing} />
+                <CommunityChannelNote listing={listing} />
+              </>
+            ) : null}
             {currentView === 'raise' ? (
               <RaisePanel listing={listing} />
             ) : (

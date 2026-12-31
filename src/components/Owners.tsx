@@ -68,13 +68,16 @@ export function Owners() {
             List Your Space
           </h2>
           <p className="prose" style={{ marginTop: '1.1rem' }}>
-            300 founders have expressed the need to raise capital and intend to do so through
-            WasLost. If you operate a geodesic sanctuary, jungle retreat, desert compound, coastal
-            refuge, or dark-sky park, this is the onboarding class.
+            If you keep an intentional place, it can become a node: its own offers, character,
+            history, and participation terms, under the network’s shared goals, rules, ethics, and
+            standards. 300 founders have expressed the need to raise capital and intend to do so
+            through WasLost.
           </p>
           <p className="prose" style={{ marginTop: '1rem' }}>
-            Listing puts the property on the curated marketplace. Booking generates revenue and
-            demand data. Ownership, when a Sanctuary is ready, sits in a dedicated SPV.
+            Ownership here means more than returns. It means belonging, contribution, and a stake in
+            a better way of living. The work is regenerative across economic, social, environmental,
+            health, and community life together. The legal structure for holding a node is being
+            designed with counsel.
           </p>
         </div>
 

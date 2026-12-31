@@ -5,14 +5,15 @@ export function Gap() {
     <section className="section gap-section" id="gap" aria-labelledby="gap-title">
       <div className="wrap">
         <h2 className="section-title" id="gap-title">
-          Nobody owns the destination layer
+          Places people can belong to
         </h2>
         <p className="prose gap-lead">
-          Real estate is the largest asset class on earth, yet it represents under 2% of on-chain
-          RWA value. Tokenized real-world assets now exceed{' '}
-          <span className="mono">$39B</span> in distributed on-chain value, with roughly{' '}
-          <span className="mono">$360B</span> more in represented value waiting to move. The rails
-          are being built for Treasuries and private credit. Nobody owns the destination layer.
+          Most travel sites help you book a night. Most investment products talk only about return.
+          WasLost is a network of intentional places. Each property is its own node, with its own
+          offers, character, history, and participation terms, held to shared goals, rules, ethics,
+          and standards. You can spend time, invest once that is legally available, promote or clip,
+          or use shared physical and digital resources. The legal structure, blockchain choice, and
+          smart contracts are being designed with counsel.
         </p>
 
         <dl className="stat-strip">
