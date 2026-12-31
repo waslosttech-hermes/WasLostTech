@@ -2,7 +2,7 @@
 
 Live site: [https://waslost.tech/](https://waslost.tech/)
 
-Production landing page for WASLOST, Tokenized Paradise: the destination layer for real-world assets. Copy, figures, and tokenomics follow WasLost White Paper v1.0 (November 2026). The approved hero opening, wordmark, and scroll-scrubbed fly-through stay in place, along with the verified WLSN: Nicoya and Manitoulin Eco Park listings.
+Production landing page for WASLOST, Tokenized Paradise: a network of intentional places. Tokenomics figures follow WasLost White Paper v1.0 (November 2026). The approved hero opening, wordmark, and scroll-scrubbed fly-through stay in place, along with the WLSN: Nicoya flagship card and the 5D Earth: Madeira partner node.
 
 ## Stack
 
@@ -30,8 +30,8 @@ Pushes to `main` build the site and deploy it to [https://waslost.tech/](https:/
 
 - Header with the WASLOST wordmark, section links including Network, and Connect
 - Scroll-scrubbed sanctuary fly-through hero with a four-beat native scroll sequence
-- The gap: real estate under 2% of on-chain RWA value, plus the 1,000 / 500 / 300 / 1 database strip
-- Properties: founder cards for WLSN: NICOYA, CR and the Manitoulin Eco Park network sample, each with Mission, Thesis, Community, and Raise previews
+- The gap: a network of intentional places, plus the 1,000 / 500 / 300 / 1 database strip
+- Properties: founder cards for WLSN: NICOYA, CR and 5D Earth: Madeira, each with Mission, Thesis, Community, and Raise previews
 - Network feed at `/feed`: demo forum, steward streams, and a clipping studio with local $LOST / Stay Time ledger
 - How it works: Discover · Book · Own
 - $LOST tokenomics: fixed supply, quarterly income split, Stay Credit tiers, and allocation
@@ -43,7 +43,7 @@ Pushes to `main` build the site and deploy it to [https://waslost.tech/](https:/
 
 ## Notes on figures and preview states
 
-Figures on the page come from White Paper v1.0 or from the verified listings: WLSN: Nicoya (Rainforest / Pacific Coast flagship Sanctuary) and Manitoulin Eco Park (268 deeded acres, Canada’s first commercial RASC Dark Sky Preserve). The page does not invent yields, coordinates, or additional raise math.
+Figures on the page come from White Paper v1.0 or from owner-provided listing facts: WLSN: Nicoya (Rainforest / Pacific Coast flagship Sanctuary) and 5D Earth: Madeira (reserved partner node near Pinheiro). The page does not invent yields, coordinates, or additional raise math. Private founder figures stay off the public site.
 
 The owner inquiry form and waitlist validate locally and then show a draft summary. Backend submission is not wired, and the page says so.
 
@@ -71,4 +71,4 @@ If you change the frame count, update `HERO_FRAME_COUNT` in `src/heroFrames.ts` 
 
 ## Source material
 
-White Paper v1.0, *Tokenized Paradise: The Destination Layer for Real-World Assets* (November 2026), is the narrative source. WLSN: Nicoya photography is the uploaded Costa Rica coastal bluff photo. Manitoulin Eco Park details are the verified listing: 268 deeded acres, Canada’s first commercial RASC Dark Sky Preserve, operating since 2021 with two campgrounds, cabins, bunkies, tipis, and astronomy programming. The Manitoulin card uses a licensed dark-sky forest visual, not a photograph of the park itself.
+White Paper v1.0, *Tokenized Paradise: The Destination Layer for Real-World Assets* (November 2026), remains the source for tokenomics and the White Paper reader. WLSN: Nicoya photography is the uploaded Costa Rica coastal bluff photo. The Madeira card uses an illustrative Laurisilva photograph by Jnvalves from Wikimedia Commons, licensed CC BY-SA 3.0, resized and converted to WebP. It is not a photograph of the reserved parcel. William Vipinchandre’s founder portrait is stored at `public/images/founders/william-vipinchandre.jpg` and receives the same grayscale treatment as M. Robinson’s portrait. If that image fails to load, the card falls back to the WV initials.

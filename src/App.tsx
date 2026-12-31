@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes, useOutletContext } from 'react-router-dom'
+import { Navigate, Route, Routes, useOutletContext, useParams } from 'react-router-dom'
+import { isDetailView } from './listings'
 import { SiteLayout } from './components/SiteLayout'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -12,6 +13,12 @@ const PropertyDetailPage = lazy(() =>
 function HomeRoute() {
   const { openPaper } = useOutletContext<{ openPaper: () => void }>()
   return <HomePage onOpenReader={openPaper} />
+}
+
+function RetiredListingRedirect() {
+  const { view } = useParams()
+  const nextView = isDetailView(view) ? view : 'mission'
+  return <Navigate to={`/properties/5d-earth-madeira/${nextView}`} replace />
 }
 
 export default function App() {
@@ -27,6 +34,8 @@ export default function App() {
             </Suspense>
           }
         />
+        <Route path="/properties/manitoulin-eco-park" element={<RetiredListingRedirect />} />
+        <Route path="/properties/manitoulin-eco-park/:view" element={<RetiredListingRedirect />} />
         <Route
           path="/properties/:slug/:view"
           element={

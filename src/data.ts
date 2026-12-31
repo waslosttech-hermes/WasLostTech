@@ -1,4 +1,4 @@
-export type PropertyId = 'nicoya' | 'manitoulin'
+export type PropertyId = 'nicoya'
 
 export type PropertyMetric = {
   label: string
@@ -44,32 +44,9 @@ export const properties: Record<PropertyId, Property> = {
       { label: 'Path', value: 'Discover · Book · Own', accent: true },
     ],
   },
-  manitoulin: {
-    id: 'manitoulin',
-    name: 'Manitoulin Eco Park',
-    location: 'Tehkummah, Ontario, Canada',
-    badge: 'Verified founder-database sample',
-    summary:
-      'A verified sample from the founder database, sitting in the 300-founder onboarding pipeline.',
-    description:
-      '268 deeded acres in Tehkummah, Ontario, Canada. Canada’s first commercial RASC Dark Sky Preserve, operating since 2021 with two campgrounds, cabins, bunkies, tipis, and astronomy programming.',
-    image: '/images/manitoulin-eco-park.webp',
-    imageAlt:
-      'Star-filled night sky over a northern forest campground, representing a dark-sky eco-park',
-    imageWidth: 1800,
-    imageHeight: 1440,
-    href: 'https://www.manitoulinecopark.com/',
-    hrefLabel: 'manitoulinecopark.com',
-    metrics: [
-      { label: 'Land', value: '268 deeded acres' },
-      { label: 'Designation', value: 'RASC Dark Sky Preserve' },
-      { label: 'Operating', value: 'Since 2021' },
-      { label: 'Program', value: 'Campgrounds, cabins, astronomy' },
-    ],
-  },
 }
 
-export const propertyList = [properties.nicoya, properties.manitoulin]
+export const propertyList = [properties.nicoya]
 
 export const databaseStats = [
   { value: '1,000', label: 'off-grid projects catalogued' },
@@ -81,18 +58,18 @@ export const databaseStats = [
 export const flywheel = [
   {
     step: '01',
-    title: 'Discover',
-    body: 'A curated marketplace for exotic locales: geodesic sanctuaries, jungle retreats, desert compounds, and coastal refuges. Discovery drives traffic and builds the audience.',
+    title: 'Spend time',
+    body: 'Come to a node as a guest. Each place keeps its own stays, programmes, and welcome. Time on site is the simplest way into the network.',
   },
   {
     step: '02',
-    title: 'Book',
-    body: 'Guests book stays and properties earn income. WasLost captures transaction fees and gathers the demand data that makes each investment case empirical rather than speculative.',
+    title: 'Take part',
+    body: 'Promote or clip a place, or use shared physical and digital resources. Investing is a path once it is legally available. Each node decides what holders receive there.',
   },
   {
     step: '03',
-    title: 'Own',
-    body: 'Each Sanctuary is held in a dedicated SPV. $LOST gives holders a share of network income, converting guests into stakeholders and advocates.',
+    title: 'Belong',
+    body: 'Ownership means belonging, contribution, and a stake in a better way of living. One network token is meant to open access across nodes. The legal structure is being designed with counsel.',
   },
 ] as const
 
@@ -241,7 +218,7 @@ export const ownerCategories = [
   'Jungle Retreat',
   'Desert Compound',
   'Coastal Refuge',
-  'Dark Sky / Eco Park',
+  'Wellness Sanctuary',
 ] as const
 
 export function formatUsd(value: number, digits = 0) {

@@ -11,6 +11,7 @@ import {
 import { useRef, type PointerEvent } from 'react'
 import { detailViews, type DetailView, type Listing } from '../listings'
 import { FounderPortrait } from './FounderPortrait'
+import { ImageCreditLine } from './ListingNotes'
 
 const viewMeta: Record<DetailView, { label: string; icon: typeof Compass }> = {
   mission: { label: 'Mission Statement', icon: Compass },
@@ -69,7 +70,7 @@ export function PropertyFounderCard({ listing, onOpenView, compact = false }: Pr
                 {listing.founder.name}
                 {listing.founder.verified ? <BadgeCheck size={16} aria-label="Verified" /> : null}
               </p>
-              <p className="mono muted">{listing.founder.handle}</p>
+              {listing.founder.handle ? <p className="mono muted">{listing.founder.handle}</p> : null}
             </>
           ) : (
             <>
@@ -93,7 +94,9 @@ export function PropertyFounderCard({ listing, onOpenView, compact = false }: Pr
           <span>{listing.location}</span>
           <span className="muted">• {listing.setting}</span>
         </p>
+        {listing.nodeStatus ? <p className="node-status mono">{listing.nodeStatus}</p> : null}
         <p className="prose">{listing.summary}</p>
+        <ImageCreditLine listing={listing} />
       </div>
 
       <dl className="card-metrics">

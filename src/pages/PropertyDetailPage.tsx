@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { CommunityChannelNote, ImageCreditLine, ReservedCentresStrip } from '../components/ListingNotes'
 import { RaisePanel } from '../components/RaisePanel'
 import {
   detailViews,
@@ -28,6 +29,12 @@ export function PropertyDetailPage() {
       <p className="mono muted">
         {listing.shortName} · {listing.location}
       </p>
+      {listing.nodeStatus ? <p className="node-status mono">{listing.nodeStatus}</p> : null}
+      {listing.founder ? (
+        <p className="prose">
+          {listing.founder.name} · {listing.founder.role}
+        </p>
+      ) : null}
       <nav className="detail-tabs" aria-label="Listing views">
         {detailViews.map((item) => (
           <Link
@@ -48,6 +55,7 @@ export function PropertyDetailPage() {
           height={listing.imageHeight}
         />
       </div>
+      <ImageCreditLine listing={listing} />
       <h2>{content.title}</h2>
       <p className="prose">{content.lead}</p>
       {content.body.map((paragraph) => (
@@ -55,6 +63,12 @@ export function PropertyDetailPage() {
           {paragraph}
         </p>
       ))}
+      {view === 'community' ? (
+        <>
+          <ReservedCentresStrip listing={listing} />
+          <CommunityChannelNote listing={listing} />
+        </>
+      ) : null}
       {view === 'raise' ? (
         <RaisePanel listing={listing} />
       ) : (

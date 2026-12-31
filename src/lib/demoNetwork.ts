@@ -22,7 +22,7 @@ export type ClipAttachment = {
 export type ForumThread = {
   id: string
   channel: FeedChannel
-  propertySlug: 'wlsn-nicoya' | 'manitoulin-eco-park' | 'global'
+  propertySlug: 'wlsn-nicoya' | '5d-earth-madeira' | 'global'
   title: string
   author: string
   handle: string
@@ -48,7 +48,7 @@ export type StewardStream = {
   title: string
   steward: string
   role: string
-  propertySlug: 'wlsn-nicoya' | 'manitoulin-eco-park'
+  propertySlug: 'wlsn-nicoya' | '5d-earth-madeira'
   status: 'live' | 'replay'
   still: string
   stillAlt: string
@@ -130,10 +130,10 @@ export const demoThreads: ForumThread[] = [
       },
       {
         id: 'reply-spv-2',
-        author: 'Night steward',
-        handle: '@night_steward',
+        author: 'Island steward',
+        handle: '@island_steward',
         role: 'STEWARD',
-        body: 'Same checklist works for the Manitoulin sample once onboarding opens.',
+        body: 'Same preview checklist can sit beside the Madeira partner node once that channel opens.',
         createdAt: '4m ago',
       },
     ],
@@ -154,15 +154,15 @@ export const demoThreads: ForumThread[] = [
     replies: [],
   },
   {
-    id: 'thread-gov',
+    id: 'thread-madeira',
     channel: 'spv-governance',
-    propertySlug: 'manitoulin-eco-park',
-    title: 'Should dark-sky nights stay reserved for Stay Time redemptions?',
-    author: 'Night steward',
-    handle: '@night_steward',
+    propertySlug: '5d-earth-madeira',
+    title: 'How should a reserved partner node show up in the network feed?',
+    author: 'Island steward',
+    handle: '@island_steward',
     role: 'STEWARD',
     type: 'Discussion',
-    body: 'Manitoulin Eco Park is a network sample. This thread is a preview of how governance notes could sit beside the listing.',
+    body: '5D Earth: Madeira is reserved, in due diligence, and not purchased. This thread is a preview of how community notes could sit beside the listing. No founder quotes are published here.',
     votes: 11,
     createdAt: '3h ago',
     replies: [],
@@ -204,23 +204,23 @@ export const demoStreams: StewardStream[] = [
     ],
   },
   {
-    id: 'stream-darksky',
-    title: 'Dark-sky camp notes from the network sample',
-    steward: 'Night steward',
-    role: 'Steward • Manitoulin',
-    propertySlug: 'manitoulin-eco-park',
+    id: 'stream-madeira',
+    title: 'Illustrative Madeira landscape notes for the reserved centre',
+    steward: 'Island steward',
+    role: 'Steward • 5D Earth: Madeira',
+    propertySlug: '5d-earth-madeira',
     status: 'replay',
-    still: '/images/manitoulin-eco-park.webp',
-    stillAlt: 'Dark-sky campground still used as a steward stream frame',
+    still: '/images/properties/madeira-laurisilva.webp',
+    stillAlt: 'Illustrative Madeira laurisilva still used as a steward stream frame',
     durationSec: 540,
     watching: 11,
-    skills: ['Dark-sky programming'],
+    skills: ['Partner node notes'],
     chat: [
       {
         id: 'chat-4',
-        author: '@night_steward',
+        author: '@island_steward',
         role: 'STEWARD',
-        body: 'Astronomy window opens late. Sample listing only.',
+        body: 'Preview only. The Madeira still is illustrative, not the parcel.',
       },
     ],
   },
@@ -236,9 +236,9 @@ export const demoBounties: Bounty[] = [
     progress: 62,
   },
   {
-    id: 'bounty-manitoulin',
-    title: 'Manitoulin Dark-Sky Timelapse',
-    property: 'Manitoulin Eco Park',
+    id: 'bounty-madeira',
+    title: 'Madeira Centre Preview Cut',
+    property: '5D Earth: Madeira',
     pool: 'Preview pool',
     rate: 'Base bounty on publish',
     progress: 38,
@@ -255,8 +255,8 @@ export const demoSkillStreams: SkillStream[] = [
   { when: 'Today • 18:00 EST', title: 'Glass pavilion solar walk', host: 'M. Robinson • WLSN: Nicoya' },
   {
     when: 'Tomorrow • 14:00 EST',
-    title: 'Dark-sky dome telemetry',
-    host: 'Night steward • Manitoulin Eco Park',
+    title: 'Partner node preview notes',
+    host: 'Island steward • 5D Earth: Madeira',
   },
 ]
 
