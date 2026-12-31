@@ -1,50 +1,42 @@
-import { useCallback, useState } from 'react'
-import { ConnectModal } from './components/ConnectModal'
-import { Footer } from './components/Footer'
-import { Gap } from './components/Gap'
-import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { HowItWorks } from './components/HowItWorks'
-import { Modal } from './components/Modal'
-import { Owners } from './components/Owners'
-import { Properties } from './components/Properties'
-import { SeedPlan } from './components/SeedPlan'
-import { Tokenomics } from './components/Tokenomics'
-import { Waitlist } from './components/Waitlist'
-import { WhitePaper, WhitePaperReader } from './components/WhitePaper'
-import type { PropertyId } from './data'
+import { lazy, Suspense } from 'react'
+import { Route, Routes, useOutletContext } from 'react-router-dom'
+import { SiteLayout } from './components/SiteLayout'
+import { HomePage } from './pages/HomePage'
+import { NotFoundPage } from './pages/NotFoundPage'
+
+const FeedPage = lazy(() => import('./pages/FeedPage').then((mod) => ({ default: mod.FeedPage })))
+const PropertyDetailPage = lazy(() =>
+  import('./pages/PropertyDetailPage').then((mod) => ({ default: mod.PropertyDetailPage })),
+)
+
+function HomeRoute() {
+  const { openPaper } = useOutletContext<{ openPaper: () => void }>()
+  return <HomePage onOpenReader={openPaper} />
+}
 
 export default function App() {
-  const [propertyId, setPropertyId] = useState<PropertyId>('nicoya')
-  const [connectOpen, setConnectOpen] = useState(false)
-  const [paperOpen, setPaperOpen] = useState(false)
-  const closeConnect = useCallback(() => setConnectOpen(false), [])
-  const closePaper = useCallback(() => setPaperOpen(false), [])
-
   return (
-    <div className="page">
-      <Header onConnect={() => setConnectOpen(true)} />
-      <main id="main">
-        <Hero />
-        <Gap />
-        <Properties activeId={propertyId} onSelect={setPropertyId} />
-        <HowItWorks />
-        <Tokenomics />
-        <SeedPlan />
-        <Owners />
-        <Waitlist />
-        <WhitePaper onOpenReader={() => setPaperOpen(true)} />
-      </main>
-      <Footer onOpenPaper={() => setPaperOpen(true)} />
-      <ConnectModal open={connectOpen} onClose={closeConnect} />
-      <Modal
-        open={paperOpen}
-        title="White Paper v1.0"
-        onClose={closePaper}
-        wide
-      >
-        <WhitePaperReader />
-      </Modal>
-    </div>
+    <Routes>
+      <Route element={<SiteLayout />}>
+        <Route path="/" element={<HomeRoute />} />
+        <Route
+          path="/feed"
+          element={
+            <Suspense fallback={<p className="wrap">Loading network preview…</p>}>
+              <FeedPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/properties/:slug/:view"
+          element={
+            <Suspense fallback={<p className="wrap">Loading listing…</p>}>
+              <PropertyDetailPage />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }

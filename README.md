@@ -24,14 +24,15 @@ npm run preview
 
 ## GitHub Pages
 
-Pushes to `main` build the site and deploy it to [https://waslost.tech/](https://waslost.tech/). Vite `base` is `/` so asset URLs resolve at the custom-domain root. Local `npm run dev` also uses `base` `/`.
+Pushes to `main` build the site and deploy it to [https://waslost.tech/](https://waslost.tech/). Vite `base` is `/` so asset URLs resolve at the custom-domain root. Local `npm run dev` also uses `base` `/`. Deep links such as `/feed` and `/properties/wlsn-nicoya/raise` use path routes. The production build copies `index.html` to `404.html` so GitHub Pages can serve the SPA for those URLs.
 
 ## Page structure
 
-- Header with the WASLOST wordmark, five section links, and Connect
+- Header with the WASLOST wordmark, section links including Network, and Connect
 - Scroll-scrubbed sanctuary fly-through hero with a four-beat native scroll sequence
 - The gap: real estate under 2% of on-chain RWA value, plus the 1,000 / 500 / 300 / 1 database strip
-- Properties: WLSN: Nicoya, Costa Rica as the flagship Sanctuary, Manitoulin Eco Park as a verified founder-database sample, and the 300-founder onboarding pipeline
+- Properties: founder cards for WLSN: NICOYA, CR and the Manitoulin Eco Park network sample, each with Mission, Thesis, Community, and Raise previews
+- Network feed at `/feed`: demo forum, steward streams, and a clipping studio with local $LOST / Stay Time ledger
 - How it works: Discover · Book · Own
 - $LOST tokenomics: fixed supply, quarterly income split, Stay Credit tiers, and allocation
 - 90-day plan and $100,000 seed use of funds

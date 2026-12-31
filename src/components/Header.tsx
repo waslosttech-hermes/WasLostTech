@@ -1,24 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { Wordmark } from './Wordmark'
 
 const links = [
-  { href: '#properties', label: 'Properties' },
-  { href: '#how-it-works', label: 'How It Works' },
-  { href: '#lost', label: '$LOST' },
-  { href: '#owners', label: 'Owners' },
-  { href: '#white-paper', label: 'White Paper' },
+  { href: '/#properties', label: 'Properties' },
+  { href: '/feed', label: 'Network', route: true },
+  { href: '/#how-it-works', label: 'How It Works' },
+  { href: '/#lost', label: '$LOST' },
+  { href: '/#owners', label: 'Owners' },
+  { href: '/#white-paper', label: 'White Paper' },
 ]
 
 type HeaderProps = {
   onConnect: () => void
+  solidAlways?: boolean
 }
 
-export function Header({ onConnect }: HeaderProps) {
+export function Header({ onConnect, solidAlways = false }: HeaderProps) {
+  const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [solid, setSolid] = useState(false)
+  const [solid, setSolid] = useState(solidAlways)
   const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    if (solidAlways) return
+
     const header = headerRef.current
     if (!header) return
 
@@ -53,7 +59,7 @@ export function Header({ onConnect }: HeaderProps) {
       window.removeEventListener('resize', onResize)
       window.removeEventListener('load', onResize)
     }
-  }, [])
+  }, [solidAlways, location.pathname])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -76,20 +82,26 @@ export function Header({ onConnect }: HeaderProps) {
       <header
         className="site-header"
         ref={headerRef}
-        data-solid={solid || menuOpen ? 'true' : 'false'}
+        data-solid={solidAlways || solid || menuOpen ? 'true' : 'false'}
       >
         <div className="header-inner">
-          <a className="brand" href="#top" aria-label="WASLOST home">
+          <Link className="brand" to="/" aria-label="WASLOST home">
             <Wordmark className="brand-mark" />
             <span className="brand-meta">Tokenized Paradise</span>
-          </a>
+          </Link>
 
           <nav className="nav" aria-label="Primary">
-            {links.map((link) => (
-              <a key={link.href} className="nav-link" href={link.href}>
-                {link.label}
-              </a>
-            ))}
+            {links.map((link) =>
+              link.route ? (
+                <Link key={link.href} className="nav-link" to={link.href}>
+                  {link.label}
+                </Link>
+              ) : (
+                <a key={link.href} className="nav-link" href={link.href}>
+                  {link.label}
+                </a>
+              ),
+            )}
           </nav>
 
           <div className="header-actions">
@@ -123,11 +135,17 @@ export function Header({ onConnect }: HeaderProps) {
         aria-label="Mobile"
         inert={!menuOpen}
       >
-        {links.map((link) => (
-          <a key={link.href} href={link.href} onClick={closeMenu}>
-            {link.label}
-          </a>
-        ))}
+        {links.map((link) =>
+          link.route ? (
+            <Link key={link.href} to={link.href} onClick={closeMenu}>
+              {link.label}
+            </Link>
+          ) : (
+            <a key={link.href} href={link.href} onClick={closeMenu}>
+              {link.label}
+            </a>
+          ),
+        )}
         <button
           type="button"
           onClick={() => {
