@@ -580,9 +580,11 @@ export function FeedPage() {
             onClick={() => setStudioOpen(false)}
           />
           <aside className="studio-modal" role="dialog" aria-modal="true" aria-labelledby="clip-title">
-            <div className="drawer-head">
-              <h2 id="clip-title">Clipping Campaign Studio</h2>
-              <span className="demo-tag">DEMO</span>
+            <div className="drawer-head studio-head">
+              <div className="studio-head-title">
+                <h2 id="clip-title">Clipping Campaign Studio</h2>
+                <span className="demo-tag">DEMO</span>
+              </div>
               <button type="button" className="icon-btn" onClick={() => setStudioOpen(false)} aria-label="Close dialog">
                 ×
               </button>

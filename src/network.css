@@ -400,6 +400,28 @@
   font-size: clamp(1.8rem, 4vw, 2.5rem);
 }
 
+.studio-head {
+  align-items: center;
+}
+
+.studio-head-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.studio-head .demo-tag {
+  position: static;
+  top: auto;
+  right: auto;
+  flex-shrink: 0;
+}
+
+.studio-head .icon-btn {
+  flex-shrink: 0;
+}
+
 .detail-page {
   display: grid;
   gap: 1rem;
